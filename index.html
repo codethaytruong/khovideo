@@ -2,895 +2,1746 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Trang Chủ Tiết Hội Giảng — Festival Hoa Đà Lạt XI (Lớp 11A4)</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kho Video Code Thầy Trường</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: #f1f5f9;
-      color: #0f172a;
+    :root {
+      --bg: #f0f2f5;
+      --surface: #ffffff;
+      --text: #050505;
+      --muted: #65676b;
+      --border: #e4e6eb;
+      --fb-blue: #1877f2;
+      --fb-blue-soft: #e7f3ff;
+      --danger: #dc2626;
+      --warning-bg: #fffbeb;
+      --warning-border: #fcd34d;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+
+      /* Màu nhận diện từng khối / chuyên mục */
+      --t12-bg1: #0b192c;
+      --t12-bg2: #1e3a5f;
+      --t11-bg1: #c2410c;
+      --t11-bg2: #f97316;
+      --t10-bg1: #1d4ed8;
+      --t10-bg2: #0284c7;
+      --tech-bg1: #0f172a;
+      --tech-bg2: #155e75;
+      --app-bg1: #065f46;
+      --app-bg2: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
-    .app-shell {
-      max-width: 520px;
+
+    body {
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
       min-height: 100vh;
+    }
+
+    /* Thanh quản trị khi bật chế độ Admin */
+    .admin-bar {
+      display: none;
+      background: #0f172a;
+      color: #f8fafc;
+      border-bottom: 3px solid #facc15;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+
+    body.admin-mode .admin-bar {
+      display: block;
+    }
+
+    .admin-bar-inner {
+      max-width: 1120px;
       margin: 0 auto;
-      background: #fdfbf7;
-      box-shadow: 0 0 40px rgba(15, 23, 42, 0.12);
+      padding: 10px 16px;
       display: flex;
-      flex-direction: column;
-      padding-bottom: 78px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .admin-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #facc15;
+    }
+
+    .admin-status small {
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+
+    .admin-bar-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Header thương hiệu Code Thầy Trường sắc nét, không đè chữ */
+    .page-header {
+      background: linear-gradient(120deg, #0b192c 0%, #172554 48%, #0e7490 100%);
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 3px solid #38bdf8;
+    }
+
+    .page-header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 82% 25%, rgba(56, 189, 248, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 12% 85%, rgba(250, 204, 21, 0.14) 0%, transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: auto, auto, 28px 28px, 28px 28px;
+      pointer-events: none;
+    }
+
+    .page-header::after {
+      content: "<Code/>";
+      position: absolute;
+      right: 24px;
+      bottom: -18px;
+      font-size: 88px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.06);
+      letter-spacing: -4px;
+      pointer-events: none;
+    }
+
+    .cover-bar {
+      display: none;
+    }
+
+    .profile-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 18px 22px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .profile-top {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .avatar {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid rgba(56, 189, 248, 0.9);
+      box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.2), 0 8px 22px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .profile-info {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .brand-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: #e0f2fe;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(125, 211, 252, 0.4);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .profile-info h1 {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      color: #ffffff;
+      line-height: 1.15;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .profile-info h1 span.code-tag {
+      color: #38bdf8;
+    }
+
+    .profile-info h1 span.code-close {
+      color: #4ade80;
+    }
+
+    .profile-info p {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      margin-top: 5px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .header-actions .btn-secondary {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(6px);
+    }
+
+    .header-actions .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary { background: var(--fb-blue); color: #fff; }
+    .btn-primary:hover { background: #166fe5; }
+
+    .btn-secondary { background: #e4e6eb; color: #050505; }
+    .btn-secondary:hover { background: #d8dadf; }
+
+    .btn-gold { background: #facc15; color: #0f172a; font-weight: 700; }
+    .btn-gold:hover { background: #eab308; }
+
+    .btn-green { background: #10b981; color: #ffffff; font-weight: 700; }
+    .btn-green:hover { background: #059669; }
+
+    .btn-dark { background: #334155; color: #f8fafc; }
+    .btn-dark:hover { background: #475569; }
+
+    .btn-danger { background: var(--danger); color: #ffffff; }
+    .btn-danger:hover { background: #b91c1c; }
+
+    /* Thanh tab chính */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    body.admin-mode .sticky-nav {
+      top: 56px;
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 8px 16px 10px;
+    }
+
+    .tabs-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .tabs-row::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex-shrink: 0;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover { background: #f2f3f5; }
+
+    .tab-btn .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .tab-btn.active[data-cat="all"]    { background: var(--fb-blue-soft); color: var(--fb-blue); }
+    .tab-btn.active[data-cat="toan12"] { background: #0b192c; color: #facc15; }
+    .tab-btn.active[data-cat="toan11"] { background: #ea580c; color: #ffffff; }
+    .tab-btn.active[data-cat="toan10"] { background: #1d4ed8; color: #ffffff; }
+    .tab-btn.active[data-cat="tech"]   { background: #0f172a; color: #38bdf8; }
+    .tab-btn.active[data-cat="app"]    { background: #059669; color: #ffffff; }
+
+    .count-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.08);
+    }
+
+    .tab-btn.active .count-badge {
+      background: rgba(255, 255, 255, 0.22);
+      color: inherit;
+    }
+
+    .subbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .subchips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      max-width: 100%;
+    }
+
+    .subchips::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #334155;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover { background: #e2e8f0; }
+    .chip.active { background: #1e293b; color: #ffffff; border-color: #1e293b; }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 210px;
+      max-width: 300px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 7px 12px 7px 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f0f2f5;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--fb-blue);
+      background: #ffffff;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+    }
+
+    /* Main content */
+    .main-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 12px 48px;
+    }
+
+    .admin-hint {
+      display: none;
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      color: #78350f;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    body.admin-mode .admin-hint {
+      display: block;
+    }
+
+    .section-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 4px 12px;
+      font-size: 13.5px;
+      color: var(--muted);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .section-meta strong { color: var(--text); }
+
+    /* Lưới Reels 9:16 */
+    .reels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .reels-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+      .main-wrap { padding: 20px 16px 56px; }
+    }
+
+    @media (min-width: 980px) {
+      .reels-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+    }
+
+    /* Khung bao thẻ Reel để gắn nút Admin không xung đột thẻ <a> */
+    .reel-item {
       position: relative;
     }
-    .hero-grad {
-      background: linear-gradient(145deg, #14532d 0%, #166534 48%, #9d174d 100%);
-    }
-    .nav-item.active {
-      color: #065f46;
-    }
-    .nav-item.active .nav-dot {
-      background: #065f46;
-      color: #ffffff;
-    }
-    #shareQrBox img, #shareQrBox canvas {
-      margin: 0 auto;
+
+    .reel-card {
+      position: relative;
+      display: block;
+      aspect-ratio: 9 / 16;
       border-radius: 12px;
+      overflow: hidden;
+      text-decoration: none;
+      color: #ffffff;
+      background: #0f172a;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
-    input[type="range"] {
-      height: 8px;
+
+    .reel-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+    }
+
+    .reel-card img.thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Nút sửa / xóa / sắp xếp khi ở chế độ Admin */
+    .card-admin-tools {
+      display: none;
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      left: 6px;
+      z-index: 15;
+      justify-content: flex-end;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    body.admin-mode .card-admin-tools {
+      display: flex;
+    }
+
+    .mini-btn {
+      border: none;
+      border-radius: 7px;
+      padding: 4px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.85);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .mini-btn:hover { background: #0f172a; }
+    .mini-btn.edit { background: rgba(37, 99, 235, 0.92); }
+    .mini-btn.del  { background: rgba(220, 38, 38, 0.92); }
+
+    body.admin-mode .reel-card {
+      outline: 2px dashed rgba(250, 204, 21, 0.65);
+      outline-offset: -2px;
+    }
+
+    /* Poster màu tự động */
+    .reel-poster {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+    }
+
+    .cat-toan12 .reel-poster { background: linear-gradient(160deg, var(--t12-bg1) 0%, var(--t12-bg2) 60%, #0f172a 100%); }
+    .cat-toan11 .reel-poster { background: linear-gradient(160deg, var(--t11-bg1) 0%, var(--t11-bg2) 55%, #7c2d12 100%); }
+    .cat-toan10 .reel-poster { background: linear-gradient(160deg, var(--t10-bg1) 0%, var(--t10-bg2) 58%, #0c4a6e 100%); }
+    .cat-tech .reel-poster   { background: linear-gradient(160deg, var(--tech-bg1) 0%, var(--tech-bg2) 62%, #020617 100%); }
+    .cat-app .reel-poster    { background: linear-gradient(160deg, var(--app-bg1) 0%, var(--app-bg2) 62%, #064e3b 100%); }
+
+    .reel-poster::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(0, 0, 0, 0.25) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .poster-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    body.admin-mode .poster-top {
+      margin-top: 26px;
+    }
+
+    .grade-pill {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .cat-toan12 .grade-pill { background: #facc15; color: #0b192c; }
+    .cat-toan11 .grade-pill { background: #fef08a; color: #7c2d12; }
+    .cat-toan10 .grade-pill { background: #fef08a; color: #1e3a8a; }
+    .cat-tech .grade-pill   { background: #38bdf8; color: #0f172a; }
+    .cat-app .grade-pill    { background: #ffffff; color: #065f46; }
+
+    .poster-center {
+      position: relative;
+      z-index: 2;
+      margin: auto 0;
+      padding: 4px 0;
+    }
+
+    .poster-code {
+      font-size: 10.5px;
+      font-weight: 700;
+      opacity: 0.9;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .poster-title {
+      font-size: clamp(12px, 3vw, 15.5px);
+      font-weight: 800;
+      line-height: 1.28;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .poster-topic {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 10px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 2px 6px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.84) 0%, rgba(0, 0, 0, 0.1) 45%, rgba(0, 0, 0, 0.32) 100%);
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .play-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.92);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.55);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .reel-card:hover .play-badge {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .card-footer {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      opacity: 0.96;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty-state h3 { color: var(--text); margin-bottom: 6px; font-size: 16px; }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      padding: 18px 16px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .admin-toggle-link {
+      background: none;
+      border: 1px solid #cbd5e1;
+      color: #64748b;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+
+    .admin-toggle-link:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: #ffffff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    }
+
+    .modal.small { max-width: 380px; }
+
+    .modal h2 { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+    .modal .desc { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-group { margin-bottom: 10px; }
+    .form-group.full { grid-column: 1 / -1; }
+
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #334155;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+    }
+
+    .form-group input[type="file"] {
+      padding: 6px;
+      background: #f8fafc;
+      font-size: 12.5px;
+    }
+
+    .thumb-preview-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .thumb-preview-box {
+      width: 54px;
+      height: 96px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #e2e8f0;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: #64748b;
+      text-align: center;
+    }
+
+    .thumb-preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      z-index: 200;
+      opacity: 0;
+      transition: all 0.22s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 520px) {
+      .profile-info h1 { font-size: 20px; }
+      .avatar { width: 68px; height: 68px; }
+      .cover-bar { height: 90px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .poster-title { font-size: 11.5px; }
+      .grade-pill { font-size: 9px; padding: 2px 5px; }
+      body.admin-mode .sticky-nav { top: 0; position: static; }
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
 
-    <!-- TOP APP BAR -->
-    <header class="hero-grad text-white px-4 pt-4 pb-5 rounded-b-3xl shadow-md relative">
-      <div class="flex items-start justify-between gap-2">
-        <div class="min-w-0">
-          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[10px] font-extrabold uppercase tracking-wider">
-            🌸 Tiết Hội Giảng Toán 11 · Lớp 11A4
-          </div>
-          <h1 class="text-lg font-black leading-snug mt-1.5 tracking-tight">FESTIVAL HOA ĐÀ LẠT XI</h1>
-          <p class="text-xs text-emerald-100 mt-0.5">Ứng dụng 4 Phép Biến Hình · THPT Phan Chu Trinh</p>
-        </div>
-        <button id="btnOpenBtc" type="button" class="shrink-0 w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 flex items-center justify-center text-sm" title="Cấu hình link &amp; QR gửi Giám khảo">
-          ⚙️
-        </button>
+  <!-- Thanh công cụ chỉ hiện khi đăng nhập Admin -->
+  <div class="admin-bar" id="adminBar">
+    <div class="admin-bar-inner">
+      <div class="admin-status">
+        <span>🛠️ CHẾ ĐỘ ADMIN</span>
+        <small id="unsavedNote">• Bấm ✏️ trên thẻ để dán link Reels</small>
       </div>
-    </header>
-
-    <!-- ==================== VIEW 0: TRANG CHỦ (3 MỤC CHÍNH) ==================== -->
-    <main id="view-home" class="px-4 py-4 space-y-4 flex-1">
-      <div class="rounded-2xl bg-white border border-emerald-200/80 p-3.5 shadow-sm">
-        <div class="text-xs font-extrabold text-emerald-800">Kính chào Quý Thầy Cô Ban Giám Khảo!</div>
-        <p class="text-xs text-slate-600 leading-relaxed mt-1">
-          Chào mừng thầy/cô đến với tiết hội giảng <strong>Phép Biến Hình gắn với Festival Hoa Đà Lạt lần thứ XI – năm 2026</strong>. Mời thầy/cô chọn 1 trong 3 mục bên dưới để theo dõi và chấm điểm trực tiếp:
-        </p>
-      </div>
-
-      <!-- 3 BIG MOBILE CARDS -->
-      <div class="space-y-3">
-        <!-- Mục 1 -->
-        <button type="button" data-go="festival" class="w-full text-left rounded-2xl bg-gradient-to-r from-emerald-800 to-teal-700 text-white p-4 shadow-md active:scale-[0.99] transition flex items-center gap-3.5">
-          <div class="w-13 h-13 w-12 h-12 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-2xl shrink-0">🌸</div>
-          <div class="flex-1 min-w-0">
-            <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">Mục 1 · Tra cứu nhanh</div>
-            <div class="text-base font-black leading-tight mt-0.5">Thông Tin Về Festival Hoa</div>
-            <div class="text-xs text-emerald-100 mt-0.5">Lịch 20/12/2026, 11 chương trình &amp; 🤖 Chatbot AI hỏi đáp</div>
-          </div>
-          <span class="text-lg font-black text-amber-300">›</span>
-        </button>
-
-        <!-- Mục 2 -->
-        <button type="button" data-go="games" class="w-full text-left rounded-2xl bg-gradient-to-r from-rose-700 to-pink-600 text-white p-4 shadow-md active:scale-[0.99] transition flex items-center gap-3.5">
-          <div class="w-12 h-12 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-2xl shrink-0">🎮</div>
-          <div class="flex-1 min-w-0">
-            <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-200">Mục 2 · Trải nghiệm 4 tổ</div>
-            <div class="text-base font-black leading-tight mt-0.5">Các Gameshow Phép Biến Hình</div>
-            <div class="text-xs text-rose-100 mt-0.5">Tịnh tiến · Đối xứng trục · Phép quay · Đối xứng tâm</div>
-          </div>
-          <span class="text-lg font-black text-amber-200">›</span>
-        </button>
-
-        <!-- Mục 3 -->
-        <button type="button" data-go="kpi" class="w-full text-left rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 p-4 shadow-md active:scale-[0.99] transition flex items-center gap-3.5">
-          <div class="w-12 h-12 rounded-2xl bg-white/30 border border-white/40 flex items-center justify-center text-2xl shrink-0">📝</div>
-          <div class="flex-1 min-w-0">
-            <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-950/80">Mục 3 · Ban Giám Khảo</div>
-            <div class="text-base font-black leading-tight mt-0.5">Phiếu Chấm Điểm KPI 4 Tổ</div>
-            <div class="text-xs text-amber-950/90 font-medium mt-0.5">Chấm 7 mục chuyên môn (90đ) · Bảo mật tên trên TV</div>
-          </div>
-          <span class="text-lg font-black text-slate-950">›</span>
-        </button>
-      </div>
-
-      <!-- QUICK SUMMARY STRIP -->
-      <div class="grid grid-cols-3 gap-2 pt-1">
-        <div class="rounded-2xl bg-white border border-slate-200 p-2.5 text-center">
-          <div class="text-base font-black text-emerald-800">20/12</div>
-          <div class="text-[10px] font-bold text-slate-500">Khai mạc 2026</div>
-        </div>
-        <div class="rounded-2xl bg-white border border-slate-200 p-2.5 text-center">
-          <div class="text-base font-black text-rose-700">4 Tổ</div>
-          <div class="text-[10px] font-bold text-slate-500">4 Phép biến hình</div>
-        </div>
-        <div class="rounded-2xl bg-white border border-slate-200 p-2.5 text-center">
-          <div class="text-base font-black text-amber-600">100đ</div>
-          <div class="text-[10px] font-bold text-slate-500">Thang điểm KPI</div>
-        </div>
-      </div>
-
-      <div class="text-center text-[11px] text-slate-400 pt-1">
-        GV thực hiện: Vũ Linh Trường · Tổ Toán — THPT Phan Chu Trinh
-      </div>
-    </main>
-
-    <!-- ==================== VIEW 1: THÔNG TIN VỀ FESTIVAL ==================== -->
-    <section id="view-festival" class="hidden px-4 py-4 space-y-3.5 flex-1">
-      <div class="flex items-center justify-between">
-        <h2 class="text-base font-black text-slate-900">🌸 Festival Hoa Đà Lạt Lần Thứ XI</h2>
-        <button id="btnOpenExternalFest" type="button" class="hidden px-2.5 py-1 rounded-lg bg-emerald-700 text-white text-[11px] font-extrabold">Mở trang đầy đủ ↗</button>
-      </div>
-
-      <!-- Key Facts Banner -->
-      <div class="rounded-2xl bg-gradient-to-br from-emerald-900 to-rose-900 text-white p-4 shadow-sm space-y-2">
-        <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">Chủ đề chính thức (KH 9104/KH-UBND)</div>
-        <div class="text-sm font-black leading-snug">“Đà Lạt - Bản giao hòa của sắc hoa và âm nhạc”</div>
-        <div class="grid grid-cols-2 gap-2 pt-1 text-[11px]">
-          <div class="rounded-xl bg-white/10 p-2">
-            <div class="text-amber-300 font-extrabold">Khai mạc (Mới)</div>
-            <div class="font-bold">Chủ nhật, 20/12/2026</div>
-            <div class="text-[10px] text-emerald-100">Theo TB 854-TB/TU · Pháo hoa tầm thấp</div>
-          </div>
-          <div class="rounded-xl bg-white/10 p-2">
-            <div class="text-amber-300 font-extrabold">Quy mô 2026</div>
-            <div class="font-bold">11 CT chính · 25 hưởng ứng</div>
-            <div class="text-[10px] text-emerald-100">Mục tiêu 25,08 triệu lượt khách</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Sub-mode switcher: Chatbot AI vs 11 Programs -->
-      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-slate-200/70">
-        <button id="btnFestSubChat" type="button" class="py-2 px-2.5 rounded-xl text-xs font-extrabold bg-emerald-800 text-white shadow-sm transition">
-          🤖 Chatbot AI Hỏi Đáp
-        </button>
-        <button id="btnFestSubList" type="button" class="py-2 px-2.5 rounded-xl text-xs font-extrabold text-slate-700 hover:bg-white/60 transition">
-          📋 11 Chương Trình
-        </button>
-      </div>
-
-      <!-- SUB-VIEW A: AI CHATBOT -->
-      <div id="festSubChat" class="rounded-2xl bg-white border border-emerald-200 shadow-sm overflow-hidden flex flex-col">
-        <div class="px-3.5 py-2.5 bg-emerald-50 border-b border-emerald-100 flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <span class="w-7 h-7 rounded-full bg-emerald-800 text-white flex items-center justify-center text-sm">🤖</span>
-            <div>
-              <div class="text-xs font-extrabold text-emerald-950">Trợ Lý AI Festival Hoa Đà Lạt XI</div>
-              <div class="text-[10px] text-emerald-700 font-semibold">Tra cứu Kế hoạch 9104, TB 854 &amp; 4 Tổ 11A4</div>
-            </div>
-          </div>
-          <button id="btnClearChat" type="button" class="text-[10px] font-bold text-slate-500 hover:text-rose-600 px-2 py-1 rounded-lg bg-white border border-slate-200">Làm mới</button>
-        </div>
-
-        <!-- Chat Messages -->
-        <div id="chatMessages" class="p-3 space-y-2.5 max-h-[320px] overflow-y-auto bg-slate-50/50 text-xs"></div>
-
-        <!-- Quick Suggestion Chips -->
-        <div class="px-3 py-2 bg-white border-t border-slate-100 flex items-center gap-1.5 overflow-x-auto">
-          <button type="button" data-q="Khai mạc Festival ngày nào và có bắn pháo hoa không?" class="chat-chip shrink-0 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-900 text-[11px] font-bold">📅 Khai mạc 20/12?</button>
-          <button type="button" data-q="Chủ đề và chỉ tiêu du lịch Festival 2026 là gì?" class="chat-chip shrink-0 px-2.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-900 text-[11px] font-bold">🌸 Chủ đề &amp; quy mô</button>
-          <button type="button" data-q="4 tổ lớp 11A4 phụ trách phép biến hình và sự kiện nào?" class="chat-chip shrink-0 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-[11px] font-bold">🎭 4 Tổ &amp; Phép biến hình</button>
-          <button type="button" data-q="Cách tính điểm KPI và quy đổi quỹ điểm 95% như thế nào?" class="chat-chip shrink-0 px-2.5 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-900 text-[11px] font-bold">📊 Cách tính KPI 95%</button>
-        </div>
-
-        <!-- Input Bar -->
-        <form id="chatForm" class="p-2.5 bg-white border-t border-slate-200 flex items-center gap-2">
-          <input id="chatInput" type="text" placeholder="Hỏi AI về lịch Festival, 4 tổ, phép biến hình..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 focus:border-emerald-600 text-xs outline-none" />
-          <button type="submit" class="px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-extrabold shrink-0">Gửi</button>
-        </form>
-      </div>
-
-      <!-- SUB-VIEW B: 11 PROGRAMS LIST -->
-      <div id="festSubList" class="hidden space-y-3">
-        <!-- Filter Pills -->
-        <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
-          <button type="button" data-fest-filter="all" class="fest-filter active px-3 py-1.5 rounded-full text-xs font-extrabold bg-emerald-800 text-white shrink-0">Tất cả 11 CT</button>
-          <button type="button" data-fest-filter="group" class="fest-filter px-3 py-1.5 rounded-full text-xs font-extrabold bg-white border border-slate-200 text-slate-700 shrink-0">⭐ 4 CT của 4 Tổ</button>
-        </div>
-
-        <!-- 11 Programs List -->
-        <div id="festivalList" class="space-y-2.5"></div>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW 2: CÁC GAMESHOW ==================== -->
-    <section id="view-games" class="hidden px-4 py-4 space-y-3.5 flex-1">
-      <div class="flex items-center justify-between gap-2">
-        <div>
-          <h2 class="text-base font-black text-slate-900">🎮 4 Gameshow Phép Biến Hình</h2>
-          <p class="text-xs text-slate-500">Mỗi tổ phụ trách 1 phép biến hình gắn với 1 sự kiện Festival Hoa Đà Lạt XI.</p>
-        </div>
-        <button id="btnOpenExternalGames" type="button" class="hidden shrink-0 px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold shadow-sm">
-          Mở Game 3D ↗
-        </button>
-      </div>
-
-      <div id="gamesList" class="space-y-3"></div>
-    </section>
-
-    <!-- ==================== VIEW 3: PHIẾU CHẤM KPI (GIÁM KHẢO ẨN DANH) ==================== -->
-    <section id="view-kpi" class="hidden px-4 py-4 space-y-3.5 flex-1">
-      <div class="flex items-center justify-between gap-2">
-        <h2 class="text-base font-black text-slate-900">📝 Phiếu Chấm Điểm KPI 4 Tổ</h2>
-        <button id="btnOpenExternalKpi" type="button" class="hidden px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 text-[11px] font-extrabold">Mở trang KPI ↗</button>
-      </div>
-
-      <!-- STEP 1: JUDGE NAME GATE -->
-      <div id="judgeGateBox" class="rounded-2xl bg-white border-2 border-emerald-600 p-4 shadow-sm space-y-3">
-        <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[10px] font-extrabold border border-emerald-200">
-          🔒 Tên chỉ lưu riêng trong Google Sheet của chủ bảng
-        </div>
-        <p class="text-xs text-slate-600 leading-relaxed">
-          Mời thầy/cô nhập họ tên để mở phiếu chấm 7 mục chuyên môn (tối đa 90đ/tổ). Trên màn hình TV sẽ <strong>không hiển thị tên giám khảo</strong>.
-        </p>
-        <div class="space-y-2.5">
-          <div>
-            <label for="jNameInput" class="block text-xs font-extrabold text-slate-800 mb-1">Họ và tên Giám khảo <span class="text-rose-600">*</span></label>
-            <input id="jNameInput" type="text" placeholder="VD: Cô Nguyễn Thị Lan" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 focus:border-emerald-600 text-sm font-bold outline-none" />
-          </div>
-          <div>
-            <label for="jRoleInput" class="block text-xs font-bold text-slate-700 mb-1">Đơn vị / Tổ chuyên môn</label>
-            <input id="jRoleInput" type="text" placeholder="VD: Tổ Toán - THPT Phan Chu Trinh" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-emerald-600 text-sm outline-none" />
-          </div>
-          <p id="jGateErr" class="hidden text-xs font-bold text-rose-600">Vui lòng nhập họ tên Giám khảo trước khi chấm.</p>
-          <button id="btnStartKpi" type="button" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-sm shadow transition">
-            Mở phiếu chấm 4 tổ →
-          </button>
-        </div>
-      </div>
-
-      <!-- STEP 2: SCORING FORM -->
-      <div id="judgeFormBox" class="hidden space-y-3">
-        <div class="rounded-2xl bg-white border border-slate-200 p-3 shadow-sm space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <div class="text-[10px] font-bold text-emerald-700">🔒 Chấm ẩn danh trên TV</div>
-              <div id="jActiveLabel" class="text-xs font-extrabold text-slate-900 truncate">Giám khảo</div>
-            </div>
-            <button id="btnEditJName" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold shrink-0">Đổi tên</button>
-          </div>
-          <div id="kpiGroupTabs" class="grid grid-cols-4 gap-1.5"></div>
-        </div>
-
-        <div id="kpiCriteriaWrap" class="rounded-2xl bg-white border border-slate-200 p-3.5 shadow-sm space-y-3"></div>
-
-        <div class="rounded-2xl bg-white border border-slate-200 p-3.5 shadow-sm space-y-3">
-          <div id="kpiSummaryStrip" class="grid grid-cols-4 gap-1.5 text-center"></div>
-          <button id="btnSubmitKpi" type="button" class="w-full py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-sm shadow-md transition">
-            ✅ Gửi Phiếu Chấm Giám Khảo
-          </button>
-          <div id="kpiDoneBox" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-3 space-y-2">
-            <div id="kpiDoneMsg" class="text-xs font-bold text-emerald-900"></div>
-            <div class="text-[11px] text-slate-600">Mã phiếu ẩn danh (dự phòng gửi BTC nếu không nối Sheet):</div>
-            <div class="flex gap-1.5">
-              <input id="kpiTokenOut" type="text" readonly class="flex-1 px-2.5 py-1.5 rounded-lg bg-white border border-emerald-300 text-[11px] font-mono text-slate-700" />
-              <button id="btnCopyKpiToken" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-bold shrink-0">Chép</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- BOTTOM MOBILE NAVIGATION BAR -->
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[520px] bg-white/95 backdrop-blur-md border-t border-slate-200 z-30 px-2 py-1.5 shadow-[0_-4px_16px_rgba(15,23,42,0.06)]">
-      <div class="grid grid-cols-4 gap-1">
-        <button type="button" data-go="home" class="nav-item active flex flex-col items-center justify-center py-1 rounded-xl text-slate-500">
-          <span class="nav-dot w-8 h-6 rounded-full flex items-center justify-center text-sm transition">🏠</span>
-          <span class="text-[10px] font-extrabold mt-0.5">Trang chủ</span>
-        </button>
-        <button type="button" data-go="festival" class="nav-item flex flex-col items-center justify-center py-1 rounded-xl text-slate-500">
-          <span class="nav-dot w-8 h-6 rounded-full flex items-center justify-center text-sm transition">🌸</span>
-          <span class="text-[10px] font-extrabold mt-0.5">Festival</span>
-        </button>
-        <button type="button" data-go="games" class="nav-item flex flex-col items-center justify-center py-1 rounded-xl text-slate-500">
-          <span class="nav-dot w-8 h-6 rounded-full flex items-center justify-center text-sm transition">🎮</span>
-          <span class="text-[10px] font-extrabold mt-0.5">Gameshow</span>
-        </button>
-        <button type="button" data-go="kpi" class="nav-item flex flex-col items-center justify-center py-1 rounded-xl text-slate-500">
-          <span class="nav-dot w-8 h-6 rounded-full flex items-center justify-center text-sm transition">📝</span>
-          <span class="text-[10px] font-extrabold mt-0.5">Chấm KPI</span>
-        </button>
-      </div>
-    </nav>
-  </div>
-
-  <!-- ==================== MODAL: CẤU HÌNH LINK & QR GỬI BAN GIÁM KHẢO ==================== -->
-  <div id="btcModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4 overflow-y-auto">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-5 space-y-3.5 relative my-auto">
-      <div class="flex items-center justify-between">
-        <h3 class="text-sm font-black text-slate-900">⚙️ Cấu Hình Link &amp; Mã QR Gửi Giám Khảo</h3>
-        <button id="btnCloseBtc" type="button" class="w-8 h-8 rounded-xl bg-slate-100 font-bold">×</button>
-      </div>
-      <p class="text-[11px] text-slate-500 leading-snug">
-        Thầy dán link Google Apps Script (để phiếu chấm bắn về TV) và các link trang phụ nếu muốn mở riêng, rồi tạo 1 mã QR duy nhất gửi Ban Giám Khảo:
-      </p>
-
-      <div class="space-y-2.5 text-xs">
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">Link Trang Chủ này (GitHub Pages):</label>
-          <input id="cfgHomeUrl" type="url" placeholder="https://.../Trang_Chu_Giam_Khao.html" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none" />
-        </div>
-        <div>
-          <label class="block font-bold text-emerald-800 mb-1">Link Google Apps Script Web App (Nhận phiếu KPI):</label>
-          <input id="cfgApiUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-emerald-50/40 text-xs outline-none" />
-        </div>
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">Link trang Thông tin / Chatbot Festival (tùy chọn):</label>
-          <input id="cfgFestUrl" type="url" placeholder="https://.../HG_11_FESTIVALHOADALAT_01_THONGTIN.HTML" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none" />
-        </div>
-        <div class="pt-1 border-t border-slate-100 space-y-2">
-          <div class="text-[11px] font-extrabold text-rose-700 uppercase">Link trực tiếp 4 Gameshow (bấm vào thẻ là chơi ngay):</div>
-          <div>
-            <label class="block font-bold text-rose-800 mb-0.5">🎮 Game Tổ 1 (Tịnh tiến · Bước nhảy đường phố):</label>
-            <input id="cfgGame1" type="url" placeholder="https://.../game_to1.html" class="w-full px-3 py-1.5 rounded-xl border border-rose-200 text-xs outline-none" />
-          </div>
-          <div>
-            <label class="block font-bold text-sky-800 mb-0.5">🎮 Game Tổ 2 (Đối xứng trục · Nhạc Jazz):</label>
-            <input id="cfgGame2" type="url" placeholder="https://.../game_to2.html" class="w-full px-3 py-1.5 rounded-xl border border-sky-200 text-xs outline-none" />
-          </div>
-          <div>
-            <label class="block font-bold text-amber-800 mb-0.5">🎮 Game Tổ 3 (Phép quay · Chàng Đam Săn):</label>
-            <input id="cfgGame3" type="url" placeholder="https://.../game_to3.html" class="w-full px-3 py-1.5 rounded-xl border border-amber-200 text-xs outline-none" />
-          </div>
-          <div>
-            <label class="block font-bold text-emerald-800 mb-0.5">🎮 Game Tổ 4 (Đối xứng tâm · 8 Đặc sản Đà Lạt):</label>
-            <input id="cfgGame4" type="url" placeholder="https://.../game_to4.html" class="w-full px-3 py-1.5 rounded-xl border border-emerald-200 text-xs outline-none" />
-          </div>
-        </div>
-      </div>
-
-      <div class="flex gap-2 pt-1">
-        <button id="btnSaveCfg" type="button" class="flex-1 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold">Lưu &amp; Tạo Mã QR</button>
-        <button id="btnCopyShareLink" type="button" class="px-3.5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold">Chép link</button>
-      </div>
-
-      <div id="shareQrWrap" class="hidden pt-2 border-t border-slate-100 text-center space-y-2">
-        <div id="shareQrBox" class="p-3 bg-white border border-dashed border-emerald-300 rounded-2xl inline-block"></div>
-        <div id="shareUrlPreview" class="text-[10px] text-slate-500 break-all"></div>
+      <div class="admin-bar-actions">
+        <button class="btn btn-gold" onclick="openEditorModal(-1)">+ Thêm video</button>
+        <button class="btn btn-primary" onclick="openSheetModal()">📊 Google Sheet</button>
+        <button class="btn btn-green" onclick="downloadUpdatedHtml()">⬇ Tải file HTML đã lưu</button>
+        <button class="btn btn-dark" onclick="copyVideosJson()">📋 Copy mảng</button>
+        <button class="btn btn-dark" onclick="resetDefaults()">↺ Mặc định</button>
+        <button class="btn btn-danger" onclick="logoutAdmin()">Thoát Admin</button>
       </div>
     </div>
   </div>
 
-  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg"></div>
+  <!-- Header -->
+  <header class="page-header">
+    <div class="cover-bar"></div>
+    <div class="profile-wrap">
+      <div class="profile-top">
+        <div class="avatar" aria-label="Logo Code Thầy Trường">
+          <svg width="50" height="50" viewBox="0 0 64 64" fill="none">
+            <circle cx="16" cy="44" r="10" stroke="#1d4ed8" stroke-width="3.5"/>
+            <circle cx="48" cy="44" r="10" stroke="#059669" stroke-width="3.5"/>
+            <path d="M16 44L28 24H42L48 44M28 24L34 44M24 24H31M41 24L44 17H39" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="8" y="25" width="12" height="10" rx="2" fill="#22c55e" stroke="#15803d" stroke-width="1.5"/>
+            <circle cx="15" cy="21" r="3.5" fill="#f97316"/>
+          </svg>
+        </div>
+        <div class="profile-info">
+          <div class="brand-eyebrow">⚡ Học liệu Toán 3D • STEAM • Công nghệ</div>
+          <h1>Kho Video <span class="code-tag">Code Thầy Trường</span></h1>
+          <p>Bấm trực tiếp vào hình để xem video trên Facebook</p>
+        </div>
+        <div class="header-actions">
+          <a class="btn btn-primary" href="https://www.facebook.com/profile.php?id=61597048362942" target="_blank" rel="noopener noreferrer">
+            Theo dõi Page
+          </a>
+          <a class="btn btn-secondary" href="https://codethaytruong.github.io/home/" target="_blank" rel="noopener noreferrer">
+            Trang chủ App
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Thanh tab lọc Khối / Chuyên mục -->
+  <nav class="sticky-nav" aria-label="Lọc theo khối lớp">
+    <div class="nav-inner">
+      <div class="tabs-row" id="tabsRow">
+        <button class="tab-btn active" data-cat="all">
+          Tất cả <span class="count-badge" id="cnt-all">0</span>
+        </button>
+        <button class="tab-btn" data-cat="toan12">
+          <span class="dot" style="background:#facc15;"></span> Toán 12 <span class="count-badge" id="cnt-toan12">0</span>
+        </button>
+        <button class="tab-btn" data-cat="toan11">
+          <span class="dot" style="background:#f97316;"></span> Toán 11 <span class="count-badge" id="cnt-toan11">0</span>
+        </button>
+        <button class="tab-btn" data-cat="toan10">
+          <span class="dot" style="background:#2563eb;"></span> Toán 10 <span class="count-badge" id="cnt-toan10">0</span>
+        </button>
+        <button class="tab-btn" data-cat="tech">
+          <span class="dot" style="background:#38bdf8;"></span> Công nghệ & AI <span class="count-badge" id="cnt-tech">0</span>
+        </button>
+        <button class="tab-btn" data-cat="app">
+          <span class="dot" style="background:#10b981;"></span> App tiện ích <span class="count-badge" id="cnt-app">0</span>
+        </button>
+      </div>
+
+      <div class="subbar">
+        <div class="subchips" id="subchips"></div>
+        <div class="search-box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Tìm nhanh câu, đề, chuyên đề..." />
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Lưới Reels 9:16 -->
+  <main class="main-wrap">
+    <div class="admin-hint">
+      <strong>Đồng bộ tự động bằng Google Sheet (khuyên dùng):</strong> Bấm <strong>“📊 Google Sheet”</strong> trên thanh đen để dán link CSV công khai (hoặc tải file mẫu). Từ đó về sau bạn chỉ cần dán link video vào Google Sheet là web tự cập nhật ngay — <strong>không cần sửa HTML hay tải lại lên GitHub nữa</strong>. (Nếu chưa dùng Sheet, cứ sửa trực tiếp ở đây rồi bấm <strong>“⬇ Tải file HTML đã lưu”</strong>.)
+    </div>
+
+    <div class="section-meta">
+      <div id="resultInfo">Đang hiển thị <strong>0</strong> video</div>
+    </div>
+
+    <div class="reels-grid" id="reelsGrid"></div>
+  </main>
+
+  <footer class="footer">
+    <div>© Code Thầy Trường • #codethaytruong #vuilamtoan</div>
+  </footer>
+
+  <!-- Modal đăng nhập Admin -->
+  <div class="modal-backdrop" id="loginModal" onclick="if(event.target===this) closeLoginModal()">
+    <div class="modal small">
+      <h2>Đăng nhập Admin</h2>
+      <p class="desc">Nhập mã PIN để mở bảng quản trị.</p>
+      <div class="form-group">
+        <label for="pinInput">Mã PIN quản trị</label>
+        <input id="pinInput" type="password" placeholder="Nhập mã PIN..." onkeydown="if(event.key==='Enter') checkPin()" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeLoginModal()">Hủy</button>
+        <button class="btn btn-primary" onclick="checkPin()">Mở Admin</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Thêm / Sửa Video -->
+  <div class="modal-backdrop" id="editorModal" onclick="if(event.target===this) closeEditorModal()">
+    <div class="modal">
+      <h2 id="editorHeading">Thêm video mới</h2>
+      <p class="desc">Dán link lấy từ nút <strong>Chia sẻ → Sao chép liên kết</strong> trên Facebook Reels rồi bấm Lưu.</p>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="fCat">Nhóm / Khối</label>
+          <select id="fCat">
+            <option value="toan12">Toán 12 (Tối / Vàng)</option>
+            <option value="toan11">Toán 11 (Cam)</option>
+            <option value="toan10">Toán 10 (Xanh dương)</option>
+            <option value="tech">Công nghệ & AI (Cyan)</option>
+            <option value="app">App tiện ích (Xanh lá)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="fTopic">Chuyên đề con</label>
+          <input id="fTopic" list="topicList" type="text" placeholder="VD: Hình học Oxyz & Vectơ" />
+          <datalist id="topicList">
+            <option value="Hình học Oxyz & Vectơ"></option>
+            <option value="Hàm số & Đồ thị"></option>
+            <option value="Nguyên hàm & Tích phân"></option>
+            <option value="Xác suất & Thống kê"></option>
+            <option value="Chữa đề & Mẹo giải nhanh"></option>
+            <option value="Hình không gian"></option>
+            <option value="Vectơ & Oxy"></option>
+            <option value="Bản tin Công nghệ"></option>
+            <option value="Tiện ích Giáo viên"></option>
+            <option value="SGK 3D"></option>
+          </datalist>
+        </div>
+        <div class="form-group full">
+          <label for="fCode">Mã câu / Số tập (hiển thị nhỏ phía trên tiêu đề)</label>
+          <input id="fCode" type="text" placeholder="VD: Đề 01 • Câu 6 hoặc Số 03 • Thứ 4" />
+        </div>
+        <div class="form-group full">
+          <label for="fTitle">Tiêu đề ngắn trên hình đại diện *</label>
+          <input id="fTitle" type="text" placeholder="VD: Góc dốc mái nhà [P, FG, E]" />
+        </div>
+        <div class="form-group full">
+          <label for="fUrl">Link Facebook Reels (từ nút Chia sẻ) *</label>
+          <input id="fUrl" type="url" placeholder="https://www.facebook.com/share/r/..." />
+        </div>
+        <div class="form-group full">
+          <label for="fThumb">Đường dẫn ảnh bìa (tùy chọn — bỏ trống sẽ tự tạo nền màu theo khối)</label>
+          <input id="fThumb" type="text" placeholder="VD: thumbs/toan12_cau6.jpg hoặc https://..." oninput="updateThumbPreview()" />
+          <div class="thumb-preview-row">
+            <div class="thumb-preview-box" id="thumbPreviewBox">Nền màu<br/>tự động</div>
+            <div style="flex:1;">
+              <label for="fThumbFile" style="font-weight:600;margin-bottom:3px;font-size:11.5px;">Hoặc chọn ảnh trực tiếp từ máy (tự nén gọn):</label>
+              <input id="fThumbFile" type="file" accept="image/*" onchange="handleThumbUpload(event)" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="clearThumbField()">Xóa ảnh bìa</button>
+        <button class="btn btn-secondary" onclick="closeEditorModal()">Hủy</button>
+        <button class="btn btn-primary" onclick="saveVideo()">Lưu video</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal cấu hình Google Sheet CSV -->
+  <div class="modal-backdrop" id="sheetModal" onclick="if(event.target===this) closeSheetModal()">
+    <div class="modal">
+      <h2>Kết nối Google Sheet tự động</h2>
+      <p class="desc">Dán đường link CSV đã xuất bản từ Google Sheet. Mỗi khi bạn thêm 1 dòng video mới vào Sheet, trang web sẽ tự động hiển thị cho toàn bộ học sinh.</p>
+
+      <div class="form-group">
+        <label for="fSheetUrl">Link CSV công khai của Google Sheet</label>
+        <input id="fSheetUrl" type="url" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv" />
+      </div>
+
+      <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px;font-size:12.5px;color:#334155;line-height:1.55;">
+        <strong>3 bước tạo link trong 1 phút:</strong><br/>
+        1. Bấm <strong>“⬇ Tải file mẫu CSV”</strong> bên dưới rồi nhập vào Google Sheet (File → Nhập).<br/>
+        2. Trên Google Sheet chọn <strong>Tệp → Chia sẻ → Xuất bản lên web</strong> → chọn định dạng <strong>Giá trị được phân tách bằng dấu phẩy (.csv)</strong> → bấm <strong>Xuất bản</strong>.<br/>
+        3. Copy đường link đó dán vào ô trên → bấm <strong>Lưu & Tải thử</strong> → cuối cùng bấm <strong>“⬇ Tải file HTML đã lưu”</strong> đẩy lên GitHub <strong>1 lần duy nhất</strong>!
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="downloadSampleCsv()">⬇ Tải file mẫu CSV</button>
+        <button class="btn btn-secondary" onclick="closeSheetModal()">Đóng</button>
+        <button class="btn btn-primary" onclick="saveSheetUrl()">Lưu & Tải thử</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
 
   <script>
-    const FESTIVAL_PROGRAMS = [
-      { num: 1, name: "Lễ Khai mạc Festival Hoa Đà Lạt lần thứ XI", time: "20/12/2026 (Chủ nhật) · Trực tiếp VTV", place: "Quảng trường Lâm Viên (pháo hoa tầm thấp)", group: null },
-      { num: 2, name: "Không gian Hoa quanh hồ Xuân Hương & các tuyến phố", time: "19/12/2026 – 03/01/2027", place: "Quanh hồ Xuân Hương & công viên trung tâm", group: null },
-      { num: 3, name: "Hội thảo quốc tế “Đà Lạt phát triển du lịch xanh & công nghiệp văn hóa”", time: "21/12/2026", place: "TP. Đà Lạt", group: null },
-      { num: 4, name: "Lễ hội Văn hóa Thổ cẩm Việt Nam lần thứ III", time: "22 – 23/12/2026", place: "Quảng trường Lâm Viên", group: "Tổ 3 · Phép Quay" },
-      { num: 5, name: "Trưng bày, triển lãm & xúc tiến thương mại sản phẩm OCOP, nông sản", time: "20/12/2026 – 03/01/2027", place: "Công viên Xuân Hương", group: null },
-      { num: 6, name: "Phố Trà, Cà phê, Rượu vang & Phiên chợ Rau - Hoa Đà Lạt", time: "24/12/2026 – 03/01/2027", place: "Đài Phun nước QTLV & đường Hồ Tùng Mậu", group: "Tổ 4 · Phép Đối Xứng Tâm" },
-      { num: 7, name: "Lễ hội nhạc Jazz Việt Nam năm 2026", time: "25 – 27/12/2026", place: "Trên mặt hồ Xuân Hương", group: "Tổ 2 · Phép Đối Xứng Trục" },
-      { num: 8, name: "Chương trình giao lưu văn hóa nghệ thuật Quốc tế (Âm nhạc UNESCO)", time: "28 – 29/12/2026", place: "Quảng trường Lâm Viên", group: null },
-      { num: 9, name: "Trình diễn thời trang tơ lụa & thổ cẩm “Bản giao hòa sắc màu”", time: "29/12/2026", place: "TP. Đà Lạt", group: null },
-      { num: 10, name: "Carnival Ban nhạc & nhóm nhảy hiện đại đường phố", time: "31/12/2026", place: "Quanh hồ Xuân Hương", group: "Tổ 1 · Phép Tịnh Tiến" },
-      { num: 11, name: "Chương trình nghệ thuật Bế mạc & Chào năm mới 2027", time: "31/12/2026", place: "Quảng trường Lâm Viên", group: null }
-    ];
+    // Mã PIN mở chế độ Admin (bạn đổi thành mã riêng của bạn tại đây)
+    const ADMIN_PIN = "ctt123";
+    const STORAGE_KEY = "ctt_reels_library_v1";
+    const SHEET_KEY = "ctt_reels_sheet_csv_url_v1";
 
-    const GROUPS = [
+    // /*__SHEET_URL_START__*/
+    let SHEET_CSV_URL = "";
+    // /*__SHEET_URL_END__*/
+
+    // /*__VIDEOS_START__*/
+    const DEFAULT_VIDEOS = [
       {
-        id: 0, name: "Tổ 1", transform: "Phép Tịnh Tiến (Tv)", event: "Carnival Ban nhạc & Nhóm nhảy đường phố",
-        gameTitle: "Bước nhảy đường phố (3D · 15 giây)",
-        rule: "Điều khiển vũ công nhảy tịnh tiến theo đúng vectơ dịch chuyển trên nền nhạc Carnival quanh hồ Xuân Hương.",
-        badge: "bg-rose-50 text-rose-800 border-rose-200", accent: "border-rose-300", btnBg: "bg-rose-700"
+        "cat": "toan12",
+        "topic": "Hình học Oxyz & Vectơ",
+        "code": "Đề 01 • Câu 7",
+        "title": "Cáp treo qua 3 trụ điện",
+        "url": "https://www.facebook.com/profile.php?id=61597048362942",
+        "thumb": ""
       },
       {
-        id: 1, name: "Tổ 2", transform: "Phép Đối Xứng Trục (Đd)", event: "Lễ hội nhạc Jazz Việt Nam 2026",
-        gameTitle: "Sân khấu Đối Xứng Trục (3D · 10 giây)",
-        rule: "2 người chơi (Bạn Nữ đánh đàn Guitar & Bạn Nam vũ công) phối hợp giữ vị trí đối xứng qua trục trên mặt hồ Xuân Hương theo điệu Waltz.",
-        badge: "bg-sky-50 text-sky-800 border-sky-200", accent: "border-sky-300", btnBg: "bg-sky-700"
+        "cat": "toan12",
+        "topic": "Hình học Oxyz & Vectơ",
+        "code": "Đề 01 • Câu 6",
+        "title": "Góc dốc mái nhà [P, FG, E]",
+        "url": "https://www.facebook.com/profile.php?id=61597048362942",
+        "thumb": ""
       },
       {
-        id: 2, name: "Tổ 3", transform: "Phép Quay Q(O, φ)", event: "Lễ hội Văn hóa Thổ cẩm Việt Nam lần III",
-        gameTitle: "Chàng Đam Săn Tìm Nữ Thần Mặt Trời (3D · 15 giây)",
-        rule: "Xoay vòng tròn 12 mốc góc 30° băng qua Rừng Sáp Đen, tránh Hổ Dữ & Sói Rừng bằng góc quay chính xác.",
-        badge: "bg-amber-50 text-amber-800 border-amber-200", accent: "border-amber-300", btnBg: "bg-amber-600"
+        "cat": "toan12",
+        "topic": "Hình học Oxyz & Vectơ",
+        "code": "Đề 01 • Câu 3 TLN",
+        "title": "Góc giữa SC và BD (tránh nhầm góc tù)",
+        "url": "https://www.facebook.com/profile.php?id=61597048362942",
+        "thumb": ""
       },
       {
-        id: 3, name: "Tổ 4", transform: "Phép Đối Xứng Tâm (ĐI)", event: "Phố Trà, Cà phê, Rượu vang & Chợ Rau - Hoa",
-        gameTitle: "8 Đặc Sản Đà Lạt Đối Xứng Tâm I (2D · 20 giây)",
-        rule: "Ghép nhanh 8 cặp đặc sản Đà Lạt (Trà, Cà phê, Rượu vang, Rau - Hoa...) qua tâm đối xứng I (xoay ngược 180°).",
-        badge: "bg-emerald-50 text-emerald-800 border-emerald-200", accent: "border-emerald-300", btnBg: "bg-emerald-700"
+        "cat": "toan12",
+        "topic": "Hàm số & Đồ thị",
+        "code": "Đề 01 • Toán thực tế",
+        "title": "Tối ưu lợi nhuận ngày Tết (thuế 17%)",
+        "url": "https://www.facebook.com/profile.php?id=61597048362942",
+        "thumb": ""
+      },
+      {
+        "cat": "toan11",
+        "topic": "Hình không gian",
+        "code": "11CK1_01",
+        "title": "Chóp S.ABC — Tỉ số diện tích thiết diện",
+        "url": "https://www.facebook.com/profile.php?id=61597048362942",
+        "thumb": ""
+      },
+      {
+        "cat": "toan10",
+        "topic": "Vectơ & Oxy",
+        "code": "10CK1_01",
+        "title": "Cực trị tích vô hướng khi M chạy trên Ox",
+        "url": "https://www.facebook.com/profile.php?id=61597048362942",
+        "thumb": ""
+      },
+      {
+        "cat": "tech",
+        "topic": "Bản tin Công nghệ",
+        "code": "Số 02 • Thứ 7 (12/12)",
+        "title": "AI kiểm chứng Định lý Fermat chỉ trong 11 ngày",
+        "url": "https://www.facebook.com/profile.php?id=61597048362942",
+        "thumb": ""
+      },
+      {
+        "cat": "tech",
+        "topic": "Bản tin Công nghệ",
+        "code": "Số 01 • Thứ 4 (09/12)",
+        "title": "Bản tin Công nghệ đa lĩnh vực — Robot & Y tế AI",
+        "url": "https://www.facebook.com/profile.php?id=61597048362942",
+        "thumb": ""
+      },
+      {
+        "cat": "app",
+        "topic": "Tiện ích Giáo viên",
+        "code": "VănMatrix Studio",
+        "title": "Ra đề Ngữ văn tự động chuẩn A4 Word",
+        "url": "https://codethaytruong.github.io/home/",
+        "thumb": ""
+      },
+      {
+        "cat": "app",
+        "topic": "SGK 3D",
+        "code": "Toán 10 • Cập nhật mới",
+        "title": "Vẽ Miền nghiệm & Tập hợp trên trục số",
+        "url": "https://codethaytruong.github.io/sgk3d/",
+        "thumb": ""
       }
     ];
+    // /*__VIDEOS_END__*/
 
-    // Exact 7 judge-scored criteria (90 pts total; Item 8 Charity Sales 10 pts is managed on host TV)
-    const CRITERIA = [
-      { key: "c0", num: 1, name: "Thuyết trình Sự kiện lễ hội, kiến thức liên quan & kết nối trò chơi", desc: "Giới thiệu rõ sự kiện Festival của tổ, kiến thức phép biến hình và sự kết nối với trò chơi.", max: 15 },
-      { key: "c4", num: 2, name: "Gameshow", desc: "Áp dụng đúng phép biến hình, sáng tạo, mẫu đẹp, trang phục trò chơi phù hợp; mời khách chơi sôi nổi.", max: 15 },
-      { key: "c3", num: 3, name: "Trang phục, mũ & trang trí gian hàng", desc: "Đồng bộ chủ đề sự kiện của tổ, gọn gàng, sáng tạo, nổi bật.", max: 10 },
-      { key: "c5", num: 4, name: "Thuyết trình tại quầy của tổ", desc: "Tự tin, giải thích chuẩn Toán & sự kiện Festival, phản biện tốt.", max: 15 },
-      { key: "c1", num: 5, name: "Tranh Triển lãm", desc: "Đúng chủ đề của tổ, thẩm mỹ, sử dụng đúng phép biến hình, giải thích được những phép nào có trong tranh.", max: 10 },
-      { key: "c2", num: 6, name: "Mẫu bìa cho giám khảo vẽ truyền thống", desc: "Khuôn/mẫu bìa chắc chắn, thẩm mỹ, giám khảo vẽ trải nghiệm dễ dàng.", max: 10 },
-      { key: "c6", num: 7, name: "Biểu diễn 3D & hướng dẫn in ảnh trải nghiệm", desc: "Vận hành mượt mô phỏng 3D và hỗ trợ khách chụp, nhận ảnh in kỷ niệm.", max: 15 }
-    ];
+    let VIDEOS = loadVideos();
+    let isAdmin = false;
+    let editingIndex = -1;
+    let currentCat = "all";
+    let currentTopic = "all";
+    let searchText = "";
 
-    // Thầy có thể dán trực tiếp 4 link game vào mảng dưới đây (hoặc nhập trong nút ⚙️ ở góc trên)
-    const DIRECT_GAME_LINKS = [
-      "", // Link Game Tổ 1 (Phép Tịnh Tiến)
-      "", // Link Game Tổ 2 (Phép Đối Xứng Trục)
-      "", // Link Game Tổ 3 (Phép Quay)
-      ""  // Link Game Tổ 4 (Phép Đối Xứng Tâm)
-    ];
+    const CAT_LABELS = {
+      all: "Tất cả",
+      toan12: "TOÁN 12",
+      toan11: "TOÁN 11",
+      toan10: "TOÁN 10",
+      tech: "CÔNG NGHỆ",
+      app: "APP TIỆN ÍCH"
+    };
 
-    const CFG_KEY = "hub_gk_festival_dalat_xi_v2";
-    let cfg = { homeUrl: "", apiUrl: "", festUrl: "", gameUrls: ["", "", "", ""] };
-    try {
-      const saved = localStorage.getItem(CFG_KEY);
-      if (saved) {
-        const p = JSON.parse(saved);
-        cfg = { ...cfg, ...p, gameUrls: Array.isArray(p.gameUrls) && p.gameUrls.length === 4 ? p.gameUrls : ["", "", "", ""] };
-      }
-    } catch (e) {}
-
-    // Read query params if shared via QR/link (?api=...&fest=...&g1=...&g2=...&g3=...&g4=...)
-    const qs = new URLSearchParams(window.location.search);
-    if (qs.get("api")) cfg.apiUrl = decodeURIComponent(qs.get("api"));
-    if (qs.get("fest")) cfg.festUrl = decodeURIComponent(qs.get("fest"));
-    ["g1", "g2", "g3", "g4"].forEach((k, idx) => {
-      if (qs.get(k)) cfg.gameUrls[idx] = decodeURIComponent(qs.get(k));
-    });
-
-    function getGameLink(idx) {
-      return (cfg.gameUrls[idx] || "").trim() || (DIRECT_GAME_LINKS[idx] || "").trim();
+    function loadVideos() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_VIDEOS));
     }
 
-    let toastTimer = null;
+    function persistLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(VIDEOS));
+      } catch (e) {
+        showToast("Bộ nhớ trình duyệt đầy (ảnh quá nặng). Hãy bấm Tải file HTML!");
+      }
+    }
+
     function showToast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg;
-      t.classList.remove("hidden");
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.add("hidden"), 2500);
+      t.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
     }
 
-    // ==================== NAVIGATION ====================
-    function goView(name) {
-      ["home", "festival", "games", "kpi"].forEach(v => {
-        document.getElementById("view-" + v).classList.toggle("hidden", v !== name);
-      });
-      document.querySelectorAll(".nav-item").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.go === name);
-      });
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      if (name === "kpi") renderKpiGateOrForm();
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
-    document.querySelectorAll("[data-go]").forEach(btn => {
-      btn.addEventListener("click", () => goView(btn.dataset.go));
-    });
-
-    // ==================== VIEW 1: FESTIVAL LIST ====================
-    let festFilter = "all";
-    function renderFestivalList() {
-      const list = document.getElementById("festivalList");
-      const items = festFilter === "group" ? FESTIVAL_PROGRAMS.filter(p => p.group) : FESTIVAL_PROGRAMS;
-      list.innerHTML = items.map(p => `
-        <div class="rounded-2xl bg-white border ${p.group ? "border-amber-300 bg-amber-50/30" : "border-slate-200"} p-3 shadow-sm space-y-1">
-          <div class="flex items-start justify-between gap-2">
-            <div class="text-xs font-extrabold text-slate-900 leading-snug">
-              <span class="inline-block w-5 h-5 rounded-md bg-emerald-800 text-white text-[10px] font-black text-center leading-5 mr-1">${p.num}</span>
-              ${p.name}
-            </div>
-          </div>
-          <div class="text-[11px] text-slate-600">📅 ${p.time} · 📍 ${p.place}</div>
-          ${p.group ? `<div class="pt-1"><span class="inline-block px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-extrabold">⭐ Gắn với ${p.group}</span></div>` : ""}
-        </div>
-      `).join("");
-
-      const extBtn = document.getElementById("btnOpenExternalFest");
-      if (cfg.festUrl) {
-        extBtn.classList.remove("hidden");
-        extBtn.onclick = () => window.open(cfg.festUrl, "_blank");
-      } else {
-        extBtn.classList.add("hidden");
-      }
+    function updateCounts() {
+      document.getElementById("cnt-all").textContent = VIDEOS.length;
+      ["toan12", "toan11", "toan10", "tech", "app"].forEach(c => {
+        const el = document.getElementById("cnt-" + c);
+        if (el) el.textContent = VIDEOS.filter(v => v.cat === c).length;
+      });
     }
 
-    document.querySelectorAll(".fest-filter").forEach(btn => {
-      btn.addEventListener("click", () => {
-        festFilter = btn.dataset.festFilter;
-        document.querySelectorAll(".fest-filter").forEach(b => {
-          const on = b.dataset.festFilter === festFilter;
-          b.className = on
-            ? "fest-filter active px-3 py-1.5 rounded-full text-xs font-extrabold bg-emerald-800 text-white shrink-0"
-            : "fest-filter px-3 py-1.5 rounded-full text-xs font-extrabold bg-white border border-slate-200 text-slate-700 shrink-0";
-        });
-        renderFestivalList();
+    function renderSubchips() {
+      const box = document.getElementById("subchips");
+      if (currentCat === "all") { box.innerHTML = ""; return; }
+      const topics = [...new Set(VIDEOS.filter(v => v.cat === currentCat).map(v => v.topic).filter(Boolean))];
+      if (topics.length <= 1) { box.innerHTML = ""; return; }
+      let html = `<button class="chip ${currentTopic === "all" ? "active" : ""}" data-topic="all">Tất cả chuyên đề</button>`;
+      topics.forEach(t => {
+        html += `<button class="chip ${currentTopic === t ? "active" : ""}" data-topic="${escapeHtml(t)}">${escapeHtml(t)}</button>`;
       });
-    });
-
-    // ==================== VIEW 2: GAMESHOW CARDS (4 DIRECT LINKS) ====================
-    function renderGamesList() {
-      const box = document.getElementById("gamesList");
-      box.innerHTML = GROUPS.map((g, idx) => {
-        const url = getGameLink(idx);
-        const hasUrl = Boolean(url);
-        return `
-          <div class="rounded-2xl bg-white border-2 ${g.accent} p-4 shadow-sm space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-0.5 rounded-full border text-[11px] font-extrabold ${g.badge}">${g.name} · ${g.transform}</span>
-              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${hasUrl ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"}">
-                ${hasUrl ? "🟢 Sẵn sàng chơi" : "⚙️ Chưa gắn link"}
-              </span>
-            </div>
-            <div>
-              <div class="text-sm font-black text-slate-900">🎯 ${g.gameTitle}</div>
-              <div class="text-[11px] font-bold text-emerald-800 mt-0.5">Sự kiện: ${g.event}</div>
-            </div>
-            <p class="text-xs text-slate-600 leading-relaxed">${g.rule}</p>
-            ${hasUrl
-              ? `<a href="${url.replace(/"/g, "&quot;")}" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-2.5 rounded-xl ${g.btnBg} hover:opacity-95 text-white text-xs font-extrabold shadow-sm transition">▶ Chơi Game ${g.name} Ngay ↗</a>`
-              : `<button type="button" data-missing-game="${idx}" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold border border-dashed border-slate-300 transition">⚙️ Bấm để gắn link Game ${g.name}</button>`
-            }
-          </div>
-        `;
-      }).join("");
-
-      box.querySelectorAll("[data-missing-game]").forEach(btn => {
+      box.innerHTML = html;
+      box.querySelectorAll(".chip").forEach(btn => {
         btn.addEventListener("click", () => {
-          document.getElementById("btnOpenBtc").click();
-          const idx = Number(btn.dataset.missingGame) + 1;
-          setTimeout(() => {
-            const inp = document.getElementById("cfgGame" + idx);
-            if (inp) inp.focus();
-          }, 120);
+          currentTopic = btn.dataset.topic;
+          renderSubchips();
+          renderGrid();
         });
       });
-
-      const extGame = document.getElementById("btnOpenExternalGames");
-      if (extGame) extGame.classList.add("hidden");
     }
 
-    // ==================== VIEW 3: PHIẾU CHẤM KPI (ẨN DANH) ====================
-    let judgeName = "";
-    let judgeRole = "";
-    let activeKpiGroup = 0;
-    let draftScores = GROUPS.map(() => ({ c0: 0, c4: 0, c3: 0, c5: 0, c1: 0, c2: 0, c6: 0 }));
+    function renderGrid() {
+      const grid = document.getElementById("reelsGrid");
+      const q = searchText.trim().toLowerCase();
 
-    function renderKpiGateOrForm() {
-      const gate = document.getElementById("judgeGateBox");
-      const form = document.getElementById("judgeFormBox");
-      if (!judgeName) {
-        gate.classList.remove("hidden");
-        form.classList.add("hidden");
-      } else {
-        gate.classList.add("hidden");
-        form.classList.remove("hidden");
-        document.getElementById("jActiveLabel").textContent = judgeRole ? `${judgeName} · ${judgeRole}` : judgeName;
-        renderKpiForm();
-      }
-    }
+      const filtered = VIDEOS
+        .map((v, idx) => ({ v, idx }))
+        .filter(({ v }) => {
+          if (currentCat !== "all" && v.cat !== currentCat) return false;
+          if (currentTopic !== "all" && v.topic !== currentTopic) return false;
+          if (q) {
+            const hay = `${v.title} ${v.code} ${v.topic} ${CAT_LABELS[v.cat]}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
 
-    document.getElementById("btnStartKpi").addEventListener("click", () => {
-      const n = document.getElementById("jNameInput").value.trim();
-      const r = document.getElementById("jRoleInput").value.trim();
-      const err = document.getElementById("jGateErr");
-      if (!n) {
-        err.classList.remove("hidden");
-        document.getElementById("jNameInput").focus();
+      const info = document.getElementById("resultInfo");
+      const label = currentCat === "all" ? "tất cả các mục" : CAT_LABELS[currentCat];
+      info.innerHTML = `Đang hiển thị <strong>${filtered.length}</strong> video (${label})`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <h3>Chưa có video nào khớp</h3>
+            <p>Thử xóa từ khóa tìm kiếm hoặc chọn khối khác nhé!</p>
+          </div>`;
         return;
       }
-      err.classList.add("hidden");
-      judgeName = n;
-      judgeRole = r;
-      renderKpiGateOrForm();
-    });
 
-    document.getElementById("btnEditJName").addEventListener("click", () => {
-      document.getElementById("jNameInput").value = judgeName;
-      document.getElementById("jRoleInput").value = judgeRole;
-      judgeName = "";
-      renderKpiGateOrForm();
-    });
+      grid.innerHTML = filtered.map(({ v, idx }) => {
+        const badge = CAT_LABELS[v.cat] || v.cat;
+        const playSvg = `
+          <div class="play-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff"><path d="M8 5v14l11-7z"/></svg>
+          </div>`;
 
-    function sumGroup(gIdx) {
-      return CRITERIA.reduce((a, c) => a + (Number(draftScores[gIdx][c.key]) || 0), 0);
-    }
+        const adminTools = `
+          <div class="card-admin-tools">
+            <button type="button" class="mini-btn" title="Đưa lên trước" onclick="moveVideo(${idx}, -1)">◀</button>
+            <button type="button" class="mini-btn" title="Đưa ra sau" onclick="moveVideo(${idx}, 1)">▶</button>
+            <button type="button" class="mini-btn edit" title="Sửa link & nội dung" onclick="openEditorModal(${idx})">✏️ Sửa</button>
+            <button type="button" class="mini-btn del" title="Xóa video" onclick="deleteVideo(${idx})">🗑</button>
+          </div>`;
 
-    function renderKpiForm() {
-      const tabs = document.getElementById("kpiGroupTabs");
-      tabs.innerHTML = "";
-      GROUPS.forEach((g, idx) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = `py-2 px-1 rounded-xl border text-center transition ${activeKpiGroup === idx ? "bg-emerald-800 text-white border-emerald-800 shadow" : "bg-slate-50 text-slate-700 border-slate-200"}`;
-        b.innerHTML = `<div class="text-xs font-extrabold">${g.name}</div><div class="text-[10px] font-bold opacity-85">${sumGroup(idx)}/90đ</div>`;
-        b.addEventListener("click", () => {
-          activeKpiGroup = idx;
-          renderKpiForm();
-        });
-        tabs.appendChild(b);
-      });
-
-      const g = GROUPS[activeKpiGroup];
-      const wrap = document.getElementById("kpiCriteriaWrap");
-      let html = `
-        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-          <div>
-            <span class="px-2 py-0.5 rounded-full border text-[10px] font-extrabold ${g.badge}">${g.name} · ${g.transform}</span>
-            <div class="text-xs font-bold text-slate-700 mt-1">${g.event}</div>
-          </div>
-          <div class="text-right shrink-0">
-            <div class="text-[10px] text-slate-500 font-bold">Tổng 7 mục</div>
-            <div id="kpiGroupSum" class="text-lg font-black text-emerald-800">${sumGroup(activeKpiGroup)}<span class="text-xs text-slate-400">/90</span></div>
-          </div>
-        </div>
-      `;
-
-      CRITERIA.forEach(c => {
-        const v = draftScores[activeKpiGroup][c.key];
-        html += `
-          <div class="py-2 border-b border-slate-100 last:border-0 space-y-1.5">
-            <div class="flex items-start justify-between gap-2">
-              <div class="min-w-0">
-                <div class="text-xs font-extrabold text-slate-900 leading-snug">${c.num}. ${c.name} <span class="text-emerald-700">(${c.max}đ)</span></div>
-                <div class="text-[11px] text-slate-500 leading-snug mt-0.5">${c.desc}</div>
+        const cardInner = (v.thumb && v.thumb.trim() !== "")
+          ? `
+            <img class="thumb" src="${escapeHtml(v.thumb)}" alt="${escapeHtml(v.title)}" loading="lazy" />
+            ${playSvg}
+            <div class="img-overlay">
+              <div class="poster-top"><span class="grade-pill">${escapeHtml(badge)}</span></div>
+              <div>
+                <div class="poster-code">${escapeHtml(v.code)}</div>
+                <div class="poster-title" style="font-size:13px;">${escapeHtml(v.title)}</div>
+                <div class="card-footer" style="margin-top:6px;">
+                  <span>${escapeHtml(v.topic)}</span>
+                  <span>▶ Xem</span>
+                </div>
               </div>
-              <input type="number" min="0" max="${c.max}" step="0.5" value="${v}" data-ck="${c.key}"
-                class="k-num w-14 text-center py-1 rounded-lg border border-slate-300 font-extrabold text-sm bg-slate-50 shrink-0" />
-            </div>
-            <input type="range" min="0" max="${c.max}" step="0.5" value="${v}" data-ck="${c.key}"
-              class="k-range w-full accent-emerald-700" />
-          </div>
-        `;
-      });
-      wrap.innerHTML = html;
+            </div>`
+          : `
+            ${playSvg}
+            <div class="reel-poster">
+              <div class="poster-top"><span class="grade-pill">${escapeHtml(badge)}</span></div>
+              <div class="poster-center">
+                <span class="poster-code">${escapeHtml(v.code)}</span>
+                <div class="poster-title">${escapeHtml(v.title)}</div>
+                ${v.topic ? `<span class="poster-topic">${escapeHtml(v.topic)}</span>` : ""}
+              </div>
+              <div class="card-footer">
+                <span>Code Thầy Trường</span>
+                <span>▶ Xem</span>
+              </div>
+            </div>`;
 
-      wrap.querySelectorAll(".k-num, .k-range").forEach(inp => {
-        inp.addEventListener("input", () => {
-          const k = inp.dataset.ck;
-          const v = Math.min(Number(inp.max), Math.max(0, Number(inp.value) || 0));
-          draftScores[activeKpiGroup][k] = v;
-          wrap.querySelectorAll(`[data-ck="${k}"]`).forEach(o => { if (o !== inp) o.value = v; });
-          document.getElementById("kpiGroupSum").innerHTML = `${sumGroup(activeKpiGroup)}<span class="text-xs text-slate-400">/90</span>`;
-          renderKpiSummaryStrip();
-          // Update active tab score badge
-          const tabBtns = tabs.querySelectorAll("button");
-          if (tabBtns[activeKpiGroup]) {
-            tabBtns[activeKpiGroup].innerHTML = `<div class="text-xs font-extrabold">${g.name}</div><div class="text-[10px] font-bold opacity-85">${sumGroup(activeKpiGroup)}/90đ</div>`;
-          }
-        });
-      });
-
-      renderKpiSummaryStrip();
+        return `
+          <div class="reel-item">
+            ${adminTools}
+            <a class="reel-card cat-${v.cat}" href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(v.title)}">
+              ${cardInner}
+            </a>
+          </div>`;
+      }).join("");
     }
 
-    function renderKpiSummaryStrip() {
-      document.getElementById("kpiSummaryStrip").innerHTML = GROUPS.map((g, idx) => `
-        <div class="rounded-xl p-2 border ${g.badge}">
-          <div class="text-[10px] font-bold">${g.name}</div>
-          <div class="text-sm font-black text-slate-900">${sumGroup(idx)}đ</div>
-        </div>
-      `).join("");
+    // Chuyển tab
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCat = btn.dataset.cat;
+        currentTopic = "all";
+        renderSubchips();
+        renderGrid();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchText = e.target.value;
+      renderGrid();
+    });
+
+    // URL params: ?lop=toan12 hoặc ?admin=1
+    const params = new URLSearchParams(window.location.search);
+    const lopParam = params.get("lop");
+    if (lopParam && ["toan12", "toan11", "toan10", "tech", "app"].includes(lopParam)) {
+      currentCat = lopParam;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === lopParam));
     }
 
-    document.getElementById("btnSubmitKpi").addEventListener("click", async () => {
-      const id = "gk_" + Date.now();
-      const ts = Date.now();
-      const cloned = JSON.parse(JSON.stringify(draftScores));
+    // ===== ADMIN FUNCTIONS =====
+    function openLoginModal() {
+      if (isAdmin) { logoutAdmin(); return; }
+      document.getElementById("pinInput").value = "";
+      document.getElementById("loginModal").classList.add("open");
+      setTimeout(() => document.getElementById("pinInput").focus(), 100);
+    }
 
-      const privatePayload = { id, name: judgeName, role: judgeRole, ts, scores: cloned };
-      const anonTokenObj = { id, ts, scores: cloned };
-      const token = "KPI11A4:" + btoa(unescape(encodeURIComponent(JSON.stringify(anonTokenObj))));
+    function closeLoginModal() {
+      document.getElementById("loginModal").classList.remove("open");
+    }
 
-      document.getElementById("kpiTokenOut").value = token;
-      document.getElementById("kpiDoneBox").classList.remove("hidden");
-
-      const msgEl = document.getElementById("kpiDoneMsg");
-      if (cfg.apiUrl) {
-        msgEl.textContent = "Đang gửi phiếu lên Google Sheet Ban Tổ Chức...";
-        try {
-          await fetch(cfg.apiUrl, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "text/plain" },
-            body: JSON.stringify(privatePayload)
-          });
-          msgEl.textContent = "✅ Đã gửi phiếu thành công! Tên của thầy/cô được lưu riêng trên Google Sheet; màn hình TV chỉ hiện điểm ẩn danh.";
-          showToast("Đã gửi phiếu chấm thành công!");
-        } catch (e) {
-          msgEl.textContent = "⚠️ Chưa gửi được trực tuyến. Mời thầy/cô sao chép mã phiếu ẩn danh gửi Ban Tổ Chức.";
-        }
+    function checkPin() {
+      const val = document.getElementById("pinInput").value.trim();
+      if (val === ADMIN_PIN) {
+        isAdmin = true;
+        document.body.classList.add("admin-mode");
+        // Đã ẩn nút Admin ở footer
+        closeLoginModal();
+        showToast("Đã bật chế độ Admin! Bấm ✏️ trên từng thẻ để dán link.");
       } else {
-        msgEl.textContent = "✅ Đã tạo mã phiếu ẩn danh! (Khi thầy cài Link Apps Script trong nút ⚙️, phiếu sẽ tự bắn thẳng lên TV).";
-        showToast("Đã tạo mã phiếu chấm!");
+        showToast("Mã PIN không đúng.");
       }
-    });
+    }
 
-    document.getElementById("btnCopyKpiToken").addEventListener("click", () => {
-      const inp = document.getElementById("kpiTokenOut");
-      inp.select();
-      try { navigator.clipboard.writeText(inp.value); } catch (e) {}
-      showToast("Đã sao chép mã phiếu!");
-    });
+    function logoutAdmin() {
+      isAdmin = false;
+      document.body.classList.remove("admin-mode");
+      // Đã ẩn nút Admin ở footer
+      showToast("Đã thoát chế độ Admin");
+    }
 
-    // ==================== BTC CONFIG & SHARE QR ====================
-    function buildShareUrl() {
-      let base = (cfg.homeUrl || "").trim();
-      if (!base && window.location.protocol.startsWith("http")) base = window.location.href.split("?")[0];
-      if (!base) base = "https://ten-cua-thay.github.io/Trang_Chu_Giam_Khao.html";
-      const params = new URLSearchParams();
-      if (cfg.apiUrl) params.set("api", cfg.apiUrl);
-      if (cfg.festUrl) params.set("fest", cfg.festUrl);
-      ["g1", "g2", "g3", "g4"].forEach((k, idx) => {
-        const u = getGameLink(idx);
-        if (u) params.set(k, u);
+    function openEditorModal(idx) {
+      editingIndex = idx;
+      document.getElementById("fThumbFile").value = "";
+      if (idx === -1) {
+        document.getElementById("editorHeading").textContent = "Thêm video mới";
+        document.getElementById("fCat").value = currentCat === "all" ? "toan12" : currentCat;
+        document.getElementById("fTopic").value = "";
+        document.getElementById("fCode").value = "";
+        document.getElementById("fTitle").value = "";
+        document.getElementById("fUrl").value = "";
+        document.getElementById("fThumb").value = "";
+      } else {
+        const v = VIDEOS[idx];
+        document.getElementById("editorHeading").textContent = "Sửa thông tin & link video";
+        document.getElementById("fCat").value = v.cat;
+        document.getElementById("fTopic").value = v.topic || "";
+        document.getElementById("fCode").value = v.code || "";
+        document.getElementById("fTitle").value = v.title || "";
+        document.getElementById("fUrl").value = v.url || "";
+        document.getElementById("fThumb").value = v.thumb || "";
+      }
+      updateThumbPreview();
+      document.getElementById("editorModal").classList.add("open");
+    }
+
+    function closeEditorModal() {
+      document.getElementById("editorModal").classList.remove("open");
+    }
+
+    function updateThumbPreview() {
+      const box = document.getElementById("thumbPreviewBox");
+      const val = document.getElementById("fThumb").value.trim();
+      if (val) {
+        box.innerHTML = `<img src="${escapeHtml(val)}" alt="preview" />`;
+      } else {
+        box.innerHTML = "Nền màu<br/>tự động";
+      }
+    }
+
+    function clearThumbField() {
+      document.getElementById("fThumb").value = "";
+      document.getElementById("fThumbFile").value = "";
+      updateThumbPreview();
+    }
+
+    // Nén nhẹ ảnh khi tải trực tiếp từ máy để file HTML không bị quá nặng
+    function handleThumbUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 420;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          document.getElementById("fThumb").value = canvas.toDataURL("image/jpeg", 0.78);
+          updateThumbPreview();
+          showToast("Đã gắn ảnh bìa (đã tự nén nhẹ)");
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveVideo() {
+      const cat = document.getElementById("fCat").value;
+      const topic = document.getElementById("fTopic").value.trim();
+      const code = document.getElementById("fCode").value.trim();
+      const title = document.getElementById("fTitle").value.trim();
+      const url = document.getElementById("fUrl").value.trim();
+      const thumb = document.getElementById("fThumb").value.trim();
+
+      if (!title) { showToast("Bạn nhớ nhập Tiêu đề nhé!"); return; }
+      if (!url) { showToast("Bạn nhớ dán Link video Facebook nhé!"); return; }
+
+      const item = { cat, topic, code, title, url, thumb };
+      if (editingIndex === -1) {
+        VIDEOS.unshift(item);
+        showToast("Đã thêm video mới lên đầu danh sách!");
+      } else {
+        VIDEOS[editingIndex] = item;
+        showToast("Đã cập nhật video!");
+      }
+
+      persistLocal();
+      updateCounts();
+      renderSubchips();
+      renderGrid();
+      closeEditorModal();
+    }
+
+    function deleteVideo(idx) {
+      const v = VIDEOS[idx];
+      if (!confirm(`Xóa video "${v.title}" khỏi thư viện?`)) return;
+      VIDEOS.splice(idx, 1);
+      persistLocal();
+      updateCounts();
+      renderSubchips();
+      renderGrid();
+      showToast("Đã xóa video");
+    }
+
+    function moveVideo(idx, delta) {
+      const target = idx + delta;
+      if (target < 0 || target >= VIDEOS.length) return;
+      const tmp = VIDEOS[idx];
+      VIDEOS[idx] = VIDEOS[target];
+      VIDEOS[target] = tmp;
+      persistLocal();
+      renderGrid();
+    }
+
+    function resetDefaults() {
+      if (!confirm("Khôi phục lại danh sách gốc trong file HTML (xóa các sửa tạm trên trình duyệt)?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      VIDEOS = JSON.parse(JSON.stringify(DEFAULT_VIDEOS));
+      updateCounts();
+      renderSubchips();
+      renderGrid();
+      showToast("Đã khôi phục danh sách mặc định");
+    }
+
+    function copyVideosJson() {
+      const txt = "const DEFAULT_VIDEOS = " + JSON.stringify(VIDEOS, null, 2) + ";";
+      navigator.clipboard.writeText(txt).then(() => {
+        showToast("Đã copy mảng DEFAULT_VIDEOS!");
+      }).catch(() => {
+        prompt("Copy mảng này:", txt);
       });
-      const q = params.toString();
-      return q ? `${base}?${q}` : base;
     }
 
-    function renderShareQr() {
-      const url = buildShareUrl();
-      document.getElementById("shareUrlPreview").textContent = url;
-      document.getElementById("shareQrWrap").classList.remove("hidden");
-      const box = document.getElementById("shareQrBox");
-      box.innerHTML = "";
-      if (typeof QRCode === "function") {
-        new QRCode(box, { text: url, width: 190, height: 190, colorDark: "#064e3b", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
+    // Xuất lại chính file HTML này với danh sách VIDEOS mới đã nhúng sẵn bên trong
+    function downloadUpdatedHtml() {
+      // Tạm bỏ class admin-mode khi đọc outerHTML để file xuất ra luôn sạch cho học sinh
+      const wasAdmin = document.body.classList.contains("admin-mode");
+      document.body.classList.remove("admin-mode");
+      let raw = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      if (wasAdmin) document.body.classList.add("admin-mode");
+
+      const newBlock = "// /*__VIDEOS_START__*/\n    const DEFAULT_VIDEOS = " + JSON.stringify(VIDEOS, null, 2) + ";\n    // /*__VIDEOS_END__*/";
+      const pattern = /\/\/ \/\*__VIDEOS_START__\*\/[\s\S]*?\/\/ \/\*__VIDEOS_END__\*\//;
+
+      if (pattern.test(raw)) {
+        raw = raw.replace(pattern, newBlock);
+      }
+
+      const activeSheetUrl = getActiveSheetUrl();
+      const newSheetBlock = "// /*__SHEET_URL_START__*/\n    let SHEET_CSV_URL = " + JSON.stringify(activeSheetUrl) + ";\n    // /*__SHEET_URL_END__*/";
+      const sheetPattern = /\/\/ \/\*__SHEET_URL_START__\*\/[\s\S]*?\/\/ \/\*__SHEET_URL_END__\*\//;
+      if (sheetPattern.test(raw)) {
+        raw = raw.replace(sheetPattern, newSheetBlock);
+      }
+
+      const blob = new Blob([raw], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "thu-vien-reels.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      showToast("Đã tải thu-vien-reels.html! Hãy tải đè lên GitHub.");
+    }
+
+    // ===== ĐỒNG BỘ GOOGLE SHEET (CSV CÔNG KHAI) =====
+    function getActiveSheetUrl() {
+      try {
+        const saved = localStorage.getItem(SHEET_KEY);
+        if (saved !== null) return saved.trim();
+      } catch (e) {}
+      return (SHEET_CSV_URL || "").trim();
+    }
+
+    function openSheetModal() {
+      document.getElementById("fSheetUrl").value = getActiveSheetUrl();
+      document.getElementById("sheetModal").classList.add("open");
+    }
+
+    function closeSheetModal() {
+      document.getElementById("sheetModal").classList.remove("open");
+    }
+
+    function saveSheetUrl() {
+      const val = document.getElementById("fSheetUrl").value.trim();
+      try { localStorage.setItem(SHEET_KEY, val); } catch (e) {}
+      SHEET_CSV_URL = val;
+      closeSheetModal();
+      if (val) {
+        fetchFromGoogleSheet(val, true);
+      } else {
+        showToast("Đã tắt Google Sheet — quay về danh sách mặc định.");
+        VIDEOS = loadVideos();
+        updateCounts();
+        renderSubchips();
+        renderGrid();
       }
     }
 
-    document.getElementById("btnOpenBtc").addEventListener("click", () => {
-      document.getElementById("cfgHomeUrl").value = cfg.homeUrl || (window.location.protocol.startsWith("http") ? window.location.href.split("?")[0] : "");
-      document.getElementById("cfgApiUrl").value = cfg.apiUrl || "";
-      document.getElementById("cfgFestUrl").value = cfg.festUrl || "";
-      for (let i = 0; i < 4; i++) {
-        document.getElementById("cfgGame" + (i + 1)).value = getGameLink(i);
+    function downloadSampleCsv() {
+      const headers = ["cat", "topic", "code", "title", "url", "thumb"];
+      const esc = v => '"' + String(v || "").replace(/"/g, '""') + '"';
+      const rows = [headers.join(",")];
+      VIDEOS.forEach(v => {
+        rows.push([v.cat, v.topic, v.code, v.title, v.url, v.thumb].map(esc).join(","));
+      });
+      // Thêm BOM UTF-8 để Excel / Google Sheet đọc tiếng Việt chuẩn 100%
+      const blob = new Blob(["\uFEFF" + rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "mau_danh_sach_video_ctt.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      showToast("Đã tải mau_danh_sach_video_ctt.csv!");
+    }
+
+    function parseCsv(text) {
+      const rows = [];
+      let row = [];
+      let cur = "";
+      let inQuotes = false;
+      text = text.replace(/^\uFEFF/, "");
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            cur += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            cur += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ",") {
+            row.push(cur);
+            cur = "";
+          } else if (ch === "\r" && next === "\n") {
+            row.push(cur);
+            rows.push(row);
+            row = [];
+            cur = "";
+            i++;
+          } else if (ch === "\n" || ch === "\r") {
+            row.push(cur);
+            rows.push(row);
+            row = [];
+            cur = "";
+          } else {
+            cur += ch;
+          }
+        }
       }
-      document.getElementById("btcModal").classList.remove("hidden");
-      document.getElementById("btcModal").classList.add("flex");
+      if (cur.length > 0 || row.length > 0) {
+        row.push(cur);
+        rows.push(row);
+      }
+      return rows.filter(r => r.some(cell => cell.trim() !== ""));
+    }
+
+    function normalizeCat(raw) {
+      const s = String(raw || "").trim().toLowerCase();
+      if (s.includes("12") || s === "toan12") return "toan12";
+      if (s.includes("11") || s === "toan11") return "toan11";
+      if (s.includes("10") || s === "toan10") return "toan10";
+      if (s.includes("tech") || s.includes("cong nghe") || s.includes("công nghệ") || s.includes("ai")) return "tech";
+      if (s.includes("app") || s.includes("tiện ích") || s.includes("tien ich")) return "app";
+      return "toan12";
+    }
+
+    async function fetchFromGoogleSheet(url, notify) {
+      if (!url) return;
+      try {
+        const sep = url.includes("?") ? "&" : "?";
+        const res = await fetch(url + sep + "t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const csvText = await res.text();
+        const rows = parseCsv(csvText);
+        if (rows.length < 2) throw new Error("Sheet trống");
+
+        const header = rows[0].map(h => h.trim().toLowerCase());
+        const findCol = names => header.findIndex(h => names.includes(h));
+
+        const iCat   = findCol(["cat", "nhom", "nhóm", "khoi", "khối", "loai", "loại"]);
+        const iTopic = findCol(["topic", "chuyen_de", "chuyên đề", "chuyende"]);
+        const iCode  = findCol(["code", "ma_cau", "mã câu", "tap", "tập"]);
+        const iTitle = findCol(["title", "tieu_de", "tiêu đề", "tieude", "ten", "tên"]);
+        const iUrl   = findCol(["url", "link", "lien_ket", "liên kết"]);
+        const iThumb = findCol(["thumb", "thumbnail", "anh", "ảnh", "image"]);
+
+        const parsed = [];
+        for (let r = 1; r < rows.length; r++) {
+          const cols = rows[r];
+          const title = (iTitle >= 0 ? cols[iTitle] : cols[3] || "").trim();
+          const link  = (iUrl   >= 0 ? cols[iUrl]   : cols[4] || "").trim();
+          if (!title || !link) continue;
+          parsed.push({
+            cat:   normalizeCat(iCat >= 0 ? cols[iCat] : cols[0]),
+            topic: (iTopic >= 0 ? cols[iTopic] : cols[1] || "").trim(),
+            code:  (iCode  >= 0 ? cols[iCode]  : cols[2] || "").trim(),
+            title,
+            url: link,
+            thumb: (iThumb >= 0 ? cols[iThumb] : cols[5] || "").trim()
+          });
+        }
+
+        if (parsed.length > 0) {
+          VIDEOS = parsed;
+          updateCounts();
+          renderSubchips();
+          renderGrid();
+          const note = document.getElementById("unsavedNote");
+          if (note) note.textContent = "• Đang đồng bộ từ Google Sheet (" + parsed.length + " video)";
+          if (notify) showToast("Kết nối thành công! Đã tải " + parsed.length + " video từ Google Sheet.");
+        } else if (notify) {
+          showToast("Không đọc được dòng dữ liệu hợp lệ (kiểm tra cột title và url).");
+        }
+      } catch (err) {
+        if (notify) showToast("Chưa tải được Sheet. Hãy chắc chắn đã chọn Xuất bản lên web → .csv!");
+        console.warn("Google Sheet fetch error:", err);
+      }
+    }
+
+    updateCounts();
+    renderSubchips();
+    renderGrid();
+
+    const bootSheetUrl = getActiveSheetUrl();
+    if (bootSheetUrl) {
+      fetchFromGoogleSheet(bootSheetUrl, false);
+    }
+
+
+    // ===== CÁCH MỞ ADMIN ẨN (học sinh không thấy nút) =====
+    // 1. Bấm liên tiếp 5 lần vào logo xe đạp ở góc trên bên trái
+    // 2. Nhấn tổ hợp Ctrl + Shift + A trên máy tính
+    // 3. Hoặc mở link kèm ?admin=1
+    let logoClicks = 0;
+    let logoClickTimer = null;
+    const avatarEl = document.querySelector(".avatar");
+    if (avatarEl) {
+      avatarEl.addEventListener("click", () => {
+        logoClicks++;
+        clearTimeout(logoClickTimer);
+        if (logoClicks >= 5) {
+          logoClicks = 0;
+          openLoginModal();
+        } else {
+          logoClickTimer = setTimeout(() => { logoClicks = 0; }, 1600);
+        }
+      });
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.ctrlKey && e.shiftKey && (e.key === "A" || e.key === "a")) {
+        e.preventDefault();
+        openLoginModal();
+      }
     });
-    document.getElementById("btnCloseBtc").addEventListener("click", () => {
-      document.getElementById("btcModal").classList.add("hidden");
-      document.getElementById("btcModal").classList.remove("flex");
-    });
-    document.getElementById("btnSaveCfg").addEventListener("click", () => {
-      cfg.homeUrl = document.getElementById("cfgHomeUrl").value.trim();
-      cfg.apiUrl = document.getElementById("cfgApiUrl").value.trim();
-      cfg.festUrl = document.getElementById("cfgFestUrl").value.trim();
-      cfg.gameUrls = [1, 2, 3, 4].map(i => document.getElementById("cfgGame" + i).value.trim());
-      try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
-      renderFestivalList();
-      renderGamesList();
-      renderShareQr();
-      showToast("Đã lưu cấu hình & tạo mã QR gửi Ban Giám Khảo!");
-    });
-    document.getElementById("btnCopyShareLink").addEventListener("click", () => {
-      const u = buildShareUrl();
-      try { navigator.clipboard.writeText(u); } catch (e) {}
-      showToast("Đã sao chép link gửi Ban Giám Khảo!");
-    });
 
-    // ==================== AI CHATBOT IN FESTIVAL TAB ====================
-    function switchFestSub(mode) {
-      const isChat = mode === "chat";
-      document.getElementById("festSubChat").classList.toggle("hidden", !isChat);
-      document.getElementById("festSubList").classList.toggle("hidden", isChat);
-      const bChat = document.getElementById("btnFestSubChat");
-      const bList = document.getElementById("btnFestSubList");
-      bChat.className = isChat
-        ? "py-2 px-2.5 rounded-xl text-xs font-extrabold bg-emerald-800 text-white shadow-sm transition"
-        : "py-2 px-2.5 rounded-xl text-xs font-extrabold text-slate-700 hover:bg-white/60 transition";
-      bList.className = !isChat
-        ? "py-2 px-2.5 rounded-xl text-xs font-extrabold bg-emerald-800 text-white shadow-sm transition"
-        : "py-2 px-2.5 rounded-xl text-xs font-extrabold text-slate-700 hover:bg-white/60 transition";
+    if (params.get("admin") === "1") {
+      openLoginModal();
     }
-
-    document.getElementById("btnFestSubChat").addEventListener("click", () => switchFestSub("chat"));
-    document.getElementById("btnFestSubList").addEventListener("click", () => switchFestSub("list"));
-
-    function normVi(s) {
-      return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
-    }
-
-    function getAiReply(rawQ) {
-      const q = normVi(rawQ);
-      if (q.includes("khai mac") || q.includes("phao hoa") || q.includes("854") || q.includes("ngay nao") || q.includes("be mac")) {
-        return "📅 <strong>Lễ Khai mạc Festival Hoa Đà Lạt lần thứ XI</strong> được điều chỉnh sang <strong>Chủ nhật, ngày 20/12/2026</strong> tại Quảng trường Lâm Viên (truyền hình trực tiếp VTV), theo Thông báo số 854-TB/TU ngày 23/11/2026 của Thường trực Tỉnh ủy Lâm Đồng.<br/>🎆 Khai mạc chuyển sang <strong>bắn pháo hoa tầm thấp</strong> (an toàn, tiết kiệm). Lễ Bế mạc &amp; Chào năm mới diễn ra tối <strong>31/12/2026</strong>.";
-      }
-      if (q.includes("chu de") || q.includes("thuong hieu") || q.includes("unesco") || q.includes("chi tieu") || q.includes("du lich") || q.includes("quy mo") || q.includes("9104")) {
-        return "🌸 <strong>Chủ đề 2026:</strong> “Đà Lạt - Bản giao hòa của sắc hoa và âm nhạc” (gắn với danh hiệu Đô thị sáng tạo về Âm nhạc của UNESCO &amp; thương hiệu “Đà Lạt - Kết tinh kỳ diệu từ đất lành”).<br/>📊 <strong>Quy mô:</strong> 11 chương trình chính &amp; 25 chương trình hưởng ứng. Chỉ tiêu du lịch Lâm Đồng 2026: <strong>25,08 triệu lượt khách</strong> (23,5 triệu nội địa, 1,58 triệu quốc tế), doanh thu <strong>71.500 tỷ đồng</strong>.";
-      }
-      if (q.includes("to 1") || q.includes("tinh tien") || q.includes("carnival") || q.includes("buoc nhay")) {
-        return "💃 <strong>Tổ 1 — Phép Tịnh Tiến (Tv):</strong><br/>• Sự kiện: <strong>Carnival Ban nhạc &amp; nhóm nhảy hiện đại</strong> (31/12/2026, quanh hồ Xuân Hương).<br/>• Gameshow 3D: <strong>“Bước nhảy đường phố”</strong> (15 giây nền nhạc Carnival), vận dụng vectơ tịnh tiến để di chuyển nhân vật chuẩn xác.";
-      }
-      if (q.includes("to 2") || q.includes("doi xung truc") || q.includes("jazz") || q.includes("waltz") || q.includes("guitar")) {
-        return "🎷 <strong>Tổ 2 — Phép Đối Xứng Trục (Đd):</strong><br/>• Sự kiện: <strong>Lễ hội nhạc Jazz Việt Nam 2026</strong> (25–27/12/2026, trên mặt hồ Xuân Hương).<br/>• Gameshow 3D: <strong>Sân khấu Đối Xứng Trục</strong> (10 giây nhạc Waltz Đà Lạt, 2 người chơi Bạn Nữ đánh đàn Guitar &amp; Bạn Nam vũ công đối xứng qua trục).";
-      }
-      if (q.includes("to 3") || q.includes("phep quay") || q.includes("tho cam") || q.includes("dam san")) {
-        return "☀️ <strong>Tổ 3 — Phép Quay Q(O, φ):</strong><br/>• Sự kiện: <strong>Lễ hội Văn hóa Thổ cẩm Việt Nam lần thứ III</strong> (22–23/12/2026, Quảng trường Lâm Viên).<br/>• Gameshow 3D: <strong>Chàng Đam Săn Tìm Nữ Thần Mặt Trời</strong> (15 giây nhạc sử thi, vòng tròn 12 mốc 30°, vượt Rừng Sáp Đen, tránh Hổ Dữ &amp; Sói Rừng).";
-      }
-      if (q.includes("to 4") || q.includes("doi xung tam") || q.includes("tra") || q.includes("ca phe") || q.includes("ruou vang") || q.includes("rau") || q.includes("ocop")) {
-        return "🍵 <strong>Tổ 4 — Phép Đối Xứng Tâm (ĐI):</strong><br/>• Sự kiện: <strong>Phố Trà, Cà phê, Rượu vang, OCOP &amp; Phiên chợ Rau - Hoa</strong> (24/12/2026 – 03/01/2027, Đài Phun nước QTLV &amp; đường Hồ Tùng Mậu).<br/>• Gameshow 2D: <strong>8 Đặc sản Đà Lạt Đối Xứng Tâm I</strong> (20 giây, ghép cặp xoay ngược 180°).";
-      }
-      if (q.includes("4 to") || q.includes("cac to") || q.includes("phep bien hinh") || q.includes("nhiem vu")) {
-        return "🎭 <strong>4 Tổ lớp 11A4 &amp; 4 Phép Biến Hình:</strong><br/>1️⃣ <strong>Tổ 1 (Tịnh tiến):</strong> Carnival đường phố · Game <em>Bước nhảy đường phố</em>.<br/>2️⃣ <strong>Tổ 2 (Đối xứng trục):</strong> Lễ hội nhạc Jazz · Game <em>Sân khấu ĐX trục</em>.<br/>3️⃣ <strong>Tổ 3 (Phép quay):</strong> Lễ hội Thổ cẩm · Game <em>Chàng Đam Săn</em>.<br/>4️⃣ <strong>Tổ 4 (Đối xứng tâm):</strong> Phố Trà, Cà phê, Rượu vang &amp; Rau Hoa · Game <em>8 Đặc sản ĐX tâm</em>.";
-      }
-      if (q.includes("kpi") || q.includes("95%") || q.includes("chia diem") || q.includes("tu thien") || q.includes("ban tranh")) {
-        return "📊 <strong>Hệ thống KPI 100 điểm (8 tiêu chí):</strong><br/>• Ban Giám Khảo chấm 7 mục chuyên môn (90đ, ẩn danh trên TV; tên thật lưu riêng trong Google Sheet).<br/>• Mục 8: Doanh số bán tranh từ thiện (10đ: Nhất 10đ · Nhì 8đ · Ba 7đ · Tư 6đ).<br/>• <strong>Quỹ điểm Tổ trưởng chia cho thành viên:</strong> Hạng 1 = Sĩ số × 10 × 95%; Hạng 2 = × 9 × 95%; Hạng 3 = × 8,5 × 95%; Hạng 4 = × 8 × 95%.";
-      }
-      if (q.includes("11 chuong trinh") || q.includes("lich") || q.includes("chuong trinh")) {
-        return "📋 Festival Hoa Đà Lạt XI có <strong>11 chương trình chính</strong> từ 19/12/2026 đến 03/01/2027 (Khai mạc 20/12, Hội thảo quốc tế 21/12, Lễ hội Thổ cẩm 22–23/12, Phố Trà-Cà phê-Rượu vang 24/12–03/01, Nhạc Jazz 25–27/12, Giao lưu UNESCO 28–29/12, Thời trang tơ lụa 29/12, Carnival &amp; Bế mạc 31/12). Thầy/cô bấm nút <strong>📋 11 Chương Trình</strong> ngay phía trên để xem đầy đủ từng thẻ nhé!";
-      }
-      return "🌸 Cảm ơn câu hỏi của thầy/cô! Em là Trợ lý AI tiết hội giảng 11A4. Thầy/cô có thể hỏi về: <strong>lịch Khai mạc 20/12</strong>, <strong>chủ đề &amp; chỉ tiêu 2026</strong>, <strong>nhiệm vụ của Tổ 1–4</strong>, <strong>4 trò chơi phép biến hình</strong>, hoặc <strong>cách tính KPI &amp; quỹ điểm 95%</strong> ạ!";
-    }
-
-    function appendChatBubble(html, isUser) {
-      const box = document.getElementById("chatMessages");
-      const row = document.createElement("div");
-      row.className = isUser ? "flex justify-end" : "flex justify-start";
-      const bubble = document.createElement("div");
-      bubble.className = isUser
-        ? "max-w-[85%] px-3 py-2 rounded-2xl rounded-br-sm bg-emerald-800 text-white font-semibold leading-relaxed shadow-sm"
-        : "max-w-[90%] px-3 py-2 rounded-2xl rounded-bl-sm bg-white border border-slate-200 text-slate-800 leading-relaxed shadow-sm";
-      if (isUser) bubble.textContent = html;
-      else bubble.innerHTML = html;
-      row.appendChild(bubble);
-      box.appendChild(row);
-      box.scrollTop = box.scrollHeight;
-      return row;
-    }
-
-    function initChatWelcome() {
-      const box = document.getElementById("chatMessages");
-      box.innerHTML = "";
-      appendChatBubble("Xin chào Quý Thầy Cô Ban Giám Khảo! 🌸 Em là <strong>Trợ lý AI Festival Hoa Đà Lạt XI</strong>. Thầy/cô muốn tra cứu lịch Khai mạc 20/12, thông tin 11 chương trình, 4 tổ phép biến hình hay cách tính điểm KPI 95%? Hãy bấm gợi ý hoặc nhập câu hỏi bên dưới nhé!", false);
-    }
-
-    function sendUserQuestion(qText) {
-      const q = (qText || "").trim();
-      if (!q) return;
-      appendChatBubble(q, true);
-      const typing = appendChatBubble("⏳ Trợ lý AI đang tra cứu...", false);
-      setTimeout(() => {
-        typing.remove();
-        appendChatBubble(getAiReply(q), false);
-      }, 240);
-    }
-
-    document.getElementById("chatForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const inp = document.getElementById("chatInput");
-      const val = inp.value;
-      inp.value = "";
-      sendUserQuestion(val);
-    });
-
-    document.querySelectorAll(".chat-chip").forEach(btn => {
-      btn.addEventListener("click", () => sendUserQuestion(btn.dataset.q));
-    });
-
-    document.getElementById("btnClearChat").addEventListener("click", () => {
-      initChatWelcome();
-      showToast("Đã làm mới cuộc trò chuyện AI.");
-    });
-
-    // Init
-    initChatWelcome();
-    renderFestivalList();
-    renderGamesList();
   </script>
 </body>
 </html>
