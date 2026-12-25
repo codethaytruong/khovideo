@@ -1,12 +1,11 @@
 <!DOCTYPE html>
-<html lang="vi">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kho Video Code Thầy Trường</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #f0f2f5;
@@ -840,14 +839,14 @@
     }
   </style>
 </head>
-<body>
+<body class="">
 
   <!-- Thanh công cụ chỉ hiện khi đăng nhập Admin -->
   <div class="admin-bar" id="adminBar">
     <div class="admin-bar-inner">
       <div class="admin-status">
         <span>🛠️ CHẾ ĐỘ ADMIN</span>
-        <small id="unsavedNote">• Bấm ✏️ trên thẻ để dán link Reels</small>
+        <small id="unsavedNote">• Đang đồng bộ từ Google Sheet (14 video)</small>
       </div>
       <div class="admin-bar-actions">
         <button class="btn btn-gold" onclick="openEditorModal(-1)">+ Thêm video</button>
@@ -867,11 +866,11 @@
       <div class="profile-top">
         <div class="avatar" aria-label="Logo Code Thầy Trường">
           <svg width="50" height="50" viewBox="0 0 64 64" fill="none">
-            <circle cx="16" cy="44" r="10" stroke="#1d4ed8" stroke-width="3.5"/>
-            <circle cx="48" cy="44" r="10" stroke="#059669" stroke-width="3.5"/>
-            <path d="M16 44L28 24H42L48 44M28 24L34 44M24 24H31M41 24L44 17H39" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <rect x="8" y="25" width="12" height="10" rx="2" fill="#22c55e" stroke="#15803d" stroke-width="1.5"/>
-            <circle cx="15" cy="21" r="3.5" fill="#f97316"/>
+            <circle cx="16" cy="44" r="10" stroke="#1d4ed8" stroke-width="3.5"></circle>
+            <circle cx="48" cy="44" r="10" stroke="#059669" stroke-width="3.5"></circle>
+            <path d="M16 44L28 24H42L48 44M28 24L34 44M24 24H31M41 24L44 17H39" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <rect x="8" y="25" width="12" height="10" rx="2" fill="#22c55e" stroke="#15803d" stroke-width="1.5"></rect>
+            <circle cx="15" cy="21" r="3.5" fill="#f97316"></circle>
           </svg>
         </div>
         <div class="profile-info">
@@ -896,10 +895,10 @@
     <div class="nav-inner">
       <div class="tabs-row" id="tabsRow">
         <button class="tab-btn active" data-cat="all">
-          Tất cả <span class="count-badge" id="cnt-all">0</span>
+          Tất cả <span class="count-badge" id="cnt-all">14</span>
         </button>
         <button class="tab-btn" data-cat="toan12">
-          <span class="dot" style="background:#facc15;"></span> Toán 12 <span class="count-badge" id="cnt-toan12">0</span>
+          <span class="dot" style="background:#facc15;"></span> Toán 12 <span class="count-badge" id="cnt-toan12">14</span>
         </button>
         <button class="tab-btn" data-cat="toan11">
           <span class="dot" style="background:#f97316;"></span> Toán 11 <span class="count-badge" id="cnt-toan11">0</span>
@@ -908,7 +907,7 @@
           <span class="dot" style="background:#2563eb;"></span> Toán 10 <span class="count-badge" id="cnt-toan10">0</span>
         </button>
         <button class="tab-btn" data-cat="tech">
-          <span class="dot" style="background:#38bdf8;"></span> Công nghệ & AI <span class="count-badge" id="cnt-tech">0</span>
+          <span class="dot" style="background:#38bdf8;"></span> Công nghệ &amp; AI <span class="count-badge" id="cnt-tech">0</span>
         </button>
         <button class="tab-btn" data-cat="app">
           <span class="dot" style="background:#10b981;"></span> App tiện ích <span class="count-badge" id="cnt-app">0</span>
@@ -922,7 +921,7 @@
             <circle cx="11" cy="11" r="7"></circle>
             <path d="M20 20l-3.5-3.5"></path>
           </svg>
-          <input type="text" id="searchInput" placeholder="Tìm nhanh câu, đề, chuyên đề..." />
+          <input type="text" id="searchInput" placeholder="Tìm nhanh câu, đề, chuyên đề...">
         </div>
       </div>
     </div>
@@ -935,10 +934,14 @@
     </div>
 
     <div class="section-meta">
-      <div id="resultInfo">Đang hiển thị <strong>0</strong> video</div>
+      <div id="resultInfo">Đang hiển thị <strong>0</strong> video (tất cả các mục)</div>
     </div>
 
-    <div class="reels-grid" id="reelsGrid"></div>
+    <div class="reels-grid" id="reelsGrid">
+          <div class="empty-state">
+            <h3>Chưa có video nào khớp</h3>
+            <p>Thử xóa từ khóa tìm kiếm hoặc chọn khối khác nhé!</p>
+          </div></div>
   </main>
 
   <footer class="footer">
@@ -952,7 +955,7 @@
       <p class="desc">Nhập mã PIN để mở bảng quản trị.</p>
       <div class="form-group">
         <label for="pinInput">Mã PIN quản trị</label>
-        <input id="pinInput" type="password" placeholder="Nhập mã PIN..." onkeydown="if(event.key==='Enter') checkPin()" />
+        <input id="pinInput" type="password" placeholder="Nhập mã PIN..." onkeydown="if(event.key==='Enter') checkPin()">
       </div>
       <div class="modal-actions">
         <button class="btn btn-secondary" onclick="closeLoginModal()">Hủy</button>
@@ -974,21 +977,21 @@
             <option value="toan12">Toán 12 (Tối / Vàng)</option>
             <option value="toan11">Toán 11 (Cam)</option>
             <option value="toan10">Toán 10 (Xanh dương)</option>
-            <option value="tech">Công nghệ & AI (Cyan)</option>
+            <option value="tech">Công nghệ &amp; AI (Cyan)</option>
             <option value="app">App tiện ích (Xanh lá)</option>
           </select>
         </div>
         <div class="form-group">
           <label for="fTopic">Chuyên đề con</label>
-          <input id="fTopic" list="topicList" type="text" placeholder="VD: Hình học Oxyz & Vectơ" />
+          <input id="fTopic" list="topicList" type="text" placeholder="VD: Hình học Oxyz &amp; Vectơ">
           <datalist id="topicList">
-            <option value="Hình học Oxyz & Vectơ"></option>
-            <option value="Hàm số & Đồ thị"></option>
-            <option value="Nguyên hàm & Tích phân"></option>
-            <option value="Xác suất & Thống kê"></option>
-            <option value="Chữa đề & Mẹo giải nhanh"></option>
+            <option value="Hình học Oxyz &amp; Vectơ"></option>
+            <option value="Hàm số &amp; Đồ thị"></option>
+            <option value="Nguyên hàm &amp; Tích phân"></option>
+            <option value="Xác suất &amp; Thống kê"></option>
+            <option value="Chữa đề &amp; Mẹo giải nhanh"></option>
             <option value="Hình không gian"></option>
-            <option value="Vectơ & Oxy"></option>
+            <option value="Vectơ &amp; Oxy"></option>
             <option value="Bản tin Công nghệ"></option>
             <option value="Tiện ích Giáo viên"></option>
             <option value="SGK 3D"></option>
@@ -996,24 +999,24 @@
         </div>
         <div class="form-group full">
           <label for="fCode">Mã câu / Số tập (hiển thị nhỏ phía trên tiêu đề)</label>
-          <input id="fCode" type="text" placeholder="VD: Đề 01 • Câu 6 hoặc Số 03 • Thứ 4" />
+          <input id="fCode" type="text" placeholder="VD: Đề 01 • Câu 6 hoặc Số 03 • Thứ 4">
         </div>
         <div class="form-group full">
           <label for="fTitle">Tiêu đề ngắn trên hình đại diện *</label>
-          <input id="fTitle" type="text" placeholder="VD: Góc dốc mái nhà [P, FG, E]" />
+          <input id="fTitle" type="text" placeholder="VD: Góc dốc mái nhà [P, FG, E]">
         </div>
         <div class="form-group full">
           <label for="fUrl">Link Facebook Reels (từ nút Chia sẻ) *</label>
-          <input id="fUrl" type="url" placeholder="https://www.facebook.com/share/r/..." />
+          <input id="fUrl" type="url" placeholder="https://www.facebook.com/share/r/...">
         </div>
         <div class="form-group full">
           <label for="fThumb">Đường dẫn ảnh bìa (tùy chọn — bỏ trống sẽ tự tạo nền màu theo khối)</label>
-          <input id="fThumb" type="text" placeholder="VD: thumbs/toan12_cau6.jpg hoặc https://..." oninput="updateThumbPreview()" />
+          <input id="fThumb" type="text" placeholder="VD: thumbs/toan12_cau6.jpg hoặc https://..." oninput="updateThumbPreview()">
           <div class="thumb-preview-row">
-            <div class="thumb-preview-box" id="thumbPreviewBox">Nền màu<br/>tự động</div>
+            <div class="thumb-preview-box" id="thumbPreviewBox">Nền màu<br>tự động</div>
             <div style="flex:1;">
               <label for="fThumbFile" style="font-weight:600;margin-bottom:3px;font-size:11.5px;">Hoặc chọn ảnh trực tiếp từ máy (tự nén gọn):</label>
-              <input id="fThumbFile" type="file" accept="image/*" onchange="handleThumbUpload(event)" />
+              <input id="fThumbFile" type="file" accept="image/*" onchange="handleThumbUpload(event)">
             </div>
           </div>
         </div>
@@ -1035,25 +1038,25 @@
 
       <div class="form-group">
         <label for="fSheetUrl">Link CSV công khai của Google Sheet</label>
-        <input id="fSheetUrl" type="url" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv" />
+        <input id="fSheetUrl" type="url" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv">
       </div>
 
       <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px;font-size:12.5px;color:#334155;line-height:1.55;">
-        <strong>3 bước tạo link trong 1 phút:</strong><br/>
-        1. Bấm <strong>“⬇ Tải file mẫu CSV”</strong> bên dưới rồi nhập vào Google Sheet (File → Nhập).<br/>
-        2. Trên Google Sheet chọn <strong>Tệp → Chia sẻ → Xuất bản lên web</strong> → chọn định dạng <strong>Giá trị được phân tách bằng dấu phẩy (.csv)</strong> → bấm <strong>Xuất bản</strong>.<br/>
-        3. Copy đường link đó dán vào ô trên → bấm <strong>Lưu & Tải thử</strong> → cuối cùng bấm <strong>“⬇ Tải file HTML đã lưu”</strong> đẩy lên GitHub <strong>1 lần duy nhất</strong>!
+        <strong>3 bước tạo link trong 1 phút:</strong><br>
+        1. Bấm <strong>“⬇ Tải file mẫu CSV”</strong> bên dưới rồi nhập vào Google Sheet (File → Nhập).<br>
+        2. Trên Google Sheet chọn <strong>Tệp → Chia sẻ → Xuất bản lên web</strong> → chọn định dạng <strong>Giá trị được phân tách bằng dấu phẩy (.csv)</strong> → bấm <strong>Xuất bản</strong>.<br>
+        3. Copy đường link đó dán vào ô trên → bấm <strong>Lưu &amp; Tải thử</strong> → cuối cùng bấm <strong>“⬇ Tải file HTML đã lưu”</strong> đẩy lên GitHub <strong>1 lần duy nhất</strong>!
       </div>
 
       <div class="modal-actions">
         <button class="btn btn-secondary" onclick="downloadSampleCsv()">⬇ Tải file mẫu CSV</button>
         <button class="btn btn-secondary" onclick="closeSheetModal()">Đóng</button>
-        <button class="btn btn-primary" onclick="saveSheetUrl()">Lưu & Tải thử</button>
+        <button class="btn btn-primary" onclick="saveSheetUrl()">Lưu &amp; Tải thử</button>
       </div>
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast">Kết nối thành công! Đã tải 14 video từ Google Sheet.</div>
 
   <script>
     // Mã PIN mở chế độ Admin (bạn đổi thành mã riêng của bạn tại đây)
@@ -1062,92 +1065,124 @@
     const SHEET_KEY = "ctt_reels_sheet_csv_url_v1";
 
     // /*__SHEET_URL_START__*/
-    let SHEET_CSV_URL = "";
+    let SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vS8DTrVPsqL3NOJcfDwKgi-__-KAvosdT5B0ZJP2TWDwUdtl8kmbCy7O8IZNTGYc-LM3rUNHlUIydde/pubhtml?gid=1175254432&single=true";
     // /*__SHEET_URL_END__*/
 
     // /*__VIDEOS_START__*/
     const DEFAULT_VIDEOS = [
-      {
-        "cat": "toan12",
-        "topic": "Hình học Oxyz & Vectơ",
-        "code": "Đề 01 • Câu 7",
-        "title": "Cáp treo qua 3 trụ điện",
-        "url": "https://www.facebook.com/profile.php?id=61597048362942",
-        "thumb": ""
-      },
-      {
-        "cat": "toan12",
-        "topic": "Hình học Oxyz & Vectơ",
-        "code": "Đề 01 • Câu 6",
-        "title": "Góc dốc mái nhà [P, FG, E]",
-        "url": "https://www.facebook.com/profile.php?id=61597048362942",
-        "thumb": ""
-      },
-      {
-        "cat": "toan12",
-        "topic": "Hình học Oxyz & Vectơ",
-        "code": "Đề 01 • Câu 3 TLN",
-        "title": "Góc giữa SC và BD (tránh nhầm góc tù)",
-        "url": "https://www.facebook.com/profile.php?id=61597048362942",
-        "thumb": ""
-      },
-      {
-        "cat": "toan12",
-        "topic": "Hàm số & Đồ thị",
-        "code": "Đề 01 • Toán thực tế",
-        "title": "Tối ưu lợi nhuận ngày Tết (thuế 17%)",
-        "url": "https://www.facebook.com/profile.php?id=61597048362942",
-        "thumb": ""
-      },
-      {
-        "cat": "toan11",
-        "topic": "Hình không gian",
-        "code": "11CK1_01",
-        "title": "Chóp S.ABC — Tỉ số diện tích thiết diện",
-        "url": "https://www.facebook.com/profile.php?id=61597048362942",
-        "thumb": ""
-      },
-      {
-        "cat": "toan10",
-        "topic": "Vectơ & Oxy",
-        "code": "10CK1_01",
-        "title": "Cực trị tích vô hướng khi M chạy trên Ox",
-        "url": "https://www.facebook.com/profile.php?id=61597048362942",
-        "thumb": ""
-      },
-      {
-        "cat": "tech",
-        "topic": "Bản tin Công nghệ",
-        "code": "Số 02 • Thứ 7 (12/12)",
-        "title": "AI kiểm chứng Định lý Fermat chỉ trong 11 ngày",
-        "url": "https://www.facebook.com/profile.php?id=61597048362942",
-        "thumb": ""
-      },
-      {
-        "cat": "tech",
-        "topic": "Bản tin Công nghệ",
-        "code": "Số 01 • Thứ 4 (09/12)",
-        "title": "Bản tin Công nghệ đa lĩnh vực — Robot & Y tế AI",
-        "url": "https://www.facebook.com/profile.php?id=61597048362942",
-        "thumb": ""
-      },
-      {
-        "cat": "app",
-        "topic": "Tiện ích Giáo viên",
-        "code": "VănMatrix Studio",
-        "title": "Ra đề Ngữ văn tự động chuẩn A4 Word",
-        "url": "https://codethaytruong.github.io/home/",
-        "thumb": ""
-      },
-      {
-        "cat": "app",
-        "topic": "SGK 3D",
-        "code": "Toán 10 • Cập nhật mới",
-        "title": "Vẽ Miền nghiệm & Tập hợp trên trục số",
-        "url": "https://codethaytruong.github.io/sgk3d/",
-        "thumb": ""
-      }
-    ];
+  {
+    "cat": "toan12",
+    "topic": "b",
+    "code": "c){if(a==Array.prototype||a==Object.prototype)return a;a[b]=c.value;return a};function p(a){a=[object==typeof globalThis&&globalThis",
+    "title": "a",
+    "url": "object==typeof window&&window",
+    "thumb": "object==typeof self&&self"
+  },
+  {
+    "cat": "toan12",
+    "topic": "b){if(b)a:{var c=q;a=a.split(.);for(var d=0;d<a.length-1;d++){var e=a[d];if(!(e in c))break a;c=c[e]}a=a[a.length-1];d=c[a];b=b(d);b!=d&&b!=null&&n(c",
+    "code": "a",
+    "title": "{configurable:!0",
+    "url": "writable:!0",
+    "thumb": "value:b})}}r(Object.is"
+  },
+  {
+    "cat": "toan12",
+    "topic": "function(a){return a?a:function(b",
+    "code": "c){var d=this;d instanceof String&&(d=String(d));var e=d.length;c=c||0;for(c<0&&(c=Math.max(c+e",
+    "title": "0));c<e;c++){var f=d[c];if(f===b||Object.is(f",
+    "url": "b))return!0}return!1}});",
+    "thumb": ""
+  },
+  {
+    "cat": "toan12",
+    "topic": "function(a){return a?a:function(b",
+    "code": "c){if(this==null)throw new TypeError(The 'this' value for String.prototype.includes must not be null or undefined);if(b instanceof RegExp)throw new TypeError(First argument to String.prototype.includes must not be a regular expression);return this.indexOf(b",
+    "title": "c||0)!==-1}});function t(a",
+    "url": "b",
+    "thumb": "c){a(https://csp.withgoogle.com/csp/proto/+encodeURIComponent(b)"
+  },
+  {
+    "cat": "toan12",
+    "topic": "b=y",
+    "code": "c=z;return function(){var d=a.call(this)",
+    "title": "e",
+    "url": "f",
+    "thumb": "g"
+  },
+  {
+    "cat": "toan12",
+    "topic": "b=y",
+    "code": "c=z;return function(d){d=a.call(this",
+    "title": "d);var e",
+    "url": "f",
+    "thumb": "g"
+  },
+  {
+    "cat": "toan12",
+    "topic": "F=E.concat",
+    "code": "G=navigator.userAgent.match(/Firefox\\/([0-9]+)\\./)",
+    "title": "H=(!G||G.length<2?0:Number(G[1])<75)?[toSource]:[]",
+    "url": "I;if(H instanceof Array)I=H;else{for(var J=l(H)",
+    "thumb": "K"
+  },
+  {
+    "cat": "toan12",
+    "topic": "b){var c=[]",
+    "code": "d=l(Object.getOwnPropertyNames(Object.prototype))",
+    "title": "e=d.next();try{for(;!e.done;e=d.next()){var f=e.value;M.includes(f)||N.includes(f)||c.push(f)}}finally{m(d",
+    "url": "e)}e=Object.prototype;d=[];for(f=0;f<c.length;f++){var g=c[f];d[f]={name:g",
+    "thumb": "descriptor:Object.getOwnPropertyDescriptor(Object.prototype"
+  },
+  {
+    "cat": "toan12",
+    "topic": "report:{blockers:d}})}};var O=Math.random()",
+    "code": "P=u()",
+    "title": "Q=window.ppConfig;Q&&(Q.disableAllReporting||Q.deleteIsEnforced&&Q.sealIsEnforced||O<Q.heartbeatRate&&t(P",
+    "url": "Q.productName",
+    "thumb": "{origin:window.location.origin"
+  },
+  {
+    "cat": "toan12",
+    "topic": "b=window.ppConfig;b&&(b.sealIsEnforced?Object.seal(Object.prototype):b.disableAllReporting||(document.readyState!==loading?C(b",
+    "code": "a):document.addEventListener(DOMContentLoaded",
+    "title": "function(){C(b",
+    "url": "a)})))})();}).call(this);",
+    "thumb": ""
+  },
+  {
+    "cat": "toan12",
+    "topic": "docs_fontFaces_data[identifierString]['sourceString']",
+    "code": "{'style': docs_fontFaces_data[identifierString]['style']",
+    "title": "'weight': docs_fontFaces_data[identifierString]['weight']}); fontFace.load().then(function(loadedFontFace) {doc.fonts.add(loadedFontFace);}); fontFaceObject[identifierString] = fontFace;}return fontFaceObject;}return null;}; _docs_webfonts_fontFaces = _docs_webfonts_createFontFaces(document);})();DOCS_timing['wpid']=new Date().getTime();</script><style nonce=hGX7rFqtByRteAoJlrqXAg>body",
+    "url": "html{height:100%}body{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-webkit-flex-direction:column;flex-direction:column}#sheets-viewport{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-flex:1;-webkit-flex:1;flex:1;-webkit-box-orient:vertical;-webkit-box-direction:normal;-webkit-flex-direction:column;flex-direction:column;overflow:auto}#sheets-viewport.widget-viewport{overflow:hidden}#top-bar",
+    "thumb": ".top-bar{margin:0;overflow:hidden;border-bottom:1px solid var(--gm3-sys-color-outline-variant"
+  },
+  {
+    "cat": "toan12",
+    "topic": "c){a=a.split(.);for(var b=e",
+    "code": "d;a.length&&(d=a.shift());)a.length||c===void 0?b[d]&&b[d]!==Object.prototype[d]?b=b[d]:b=b[d]={}:b[d]=c};var g=new function(){this.h=null};f(initialize",
+    "title": "function(){var a=window.location.href.replace(?sle=true&",
+    "url": "?);a=a.replace(?sle=true",
+    "thumb": ");a=a.replace(&sle=true&"
+  },
+  {
+    "cat": "toan12",
+    "topic": "pageUrl: https:\\/\\/docs.google.com\\/spreadsheets\\/d\\/e\\/2PACX-1vS8DTrVPsqL3NOJcfDwKgi-__-KAvosdT5B0ZJP2TWDwUdtl8kmbCy7O8IZNTGYc-LM3rUNHlUIydde\\/pubhtml\\/sheet?headers\\x3dfalse&gid=1175254432",
+    "code": "gid: 1175254432",
+    "title": "initialSheet: true});var sheetsViewport = document.getElementById('sheets-viewport'); _optPageSwitcher = _getWGTPageSwitcher(window",
+    "url": "document",
+    "thumb": "sheetsViewport"
+  },
+  {
+    "cat": "toan12",
+    "topic": "TSDtV:%.@.[[null,[[45736426,null,null,0.5,null,null,\\AtjTse\\],[45798333,null,false,null,null,null,\\bk3LGf\\],[45759550,null,false,null,null,null,\\ipHXZe\\],[45833707,null,false,null,null,null,\\Y5BYb\\],[45755088,null,true,null,null,null,\\fzPMYc\\],[45796590,null,true,null,null,null,\\rFDJvb\\],[45776074,null,false,null,null,null,\\H0kCgf\\],[45702908,0,null,null,null,null,\\YUmR1e\\],[45868116,null,false,null,null,null,\\Nrdjsc\\],[45794381,null,false,null,null,null,\\mPb5ue\\],[45808609,null,false,null,null,null,\\SY6Rxb\\],[45736423,null,false,null,null,null,\\KdGYpb\\],[45657263,null,false,null,null,null,\\ByEExb\\],[45769604,null,false,null,null,null,\\h14wf\\],[45822231,null,true,null,null,null,\\CwJ3S\\],[45760386,null,false,null,null,null,\\B22Yae\\],[45931712,null,false,null,null,null,\\hYcsJ\\],[45678214,null,null,null,\\qYGgY5L4A0suK1NZr2K0QusvQmcX\\,null,\\VL579e\\],[45853721,null,true,null,null,null,\\Uv2ac\\],[45913722,null,null,null,\\https://support.google.com/workspace-studio?p\\\\u003dagents_guide\\,null,\\b47B3\\],[45644642,null,null,null,\\X-WS exp!\\,null,\\rsrxGc\\],[45749331,null,true,null,null,null,\\JQs3De\\],[45696305,null,false,null,null,null,\\Uujhbc\\],[45775833,null,false,null,null,null,\\bRlUw\\],[45677009,null,false,null,null,null,\\JkUdKe\\],[45678187,null,false,null,null,null,\\OrvCpd\\],[45831222,null,false,null,null,null,\\CVzrEc\\],[45643359,null,true,null,null,null,\\GcxuKe\\],[45930870,null,false,null,null,null,\\wq7XHc\\],[45691859,null,false,null,null,null,\\p9TOQ\\],[45717711,null,false,null,null,null,\\lhxHkd\\],[45891851,null,false,null,null,null,\\E5b4q\\],[45775398,null,false,null,null,null,\\ejP0Cd\\],[45673686,null,false,null,null,null,\\TVdkuc\\],[45850231,null,null,null,\\\\,null,\\y2TLhf\\],[45673687,null,false,null,null,null,\\OQKgkd\\],[45762063,null,true,null,null,null,\\WlmQwb\\],[45872486,null,true,null,null,null,\\g3E0ob\\],[45743516,null,false,null,null,null,\\C3mEk\\],[45801628,null,false,null,null,null,\\HAOZVe\\],[45724030,null,false,null,null,null,\\V0bNGd\\],[45725105,null,true,null,null,null,\\VQN2ac\\],[45800462,null,false,null,null,null,\\ggsQnc\\],[45844594,null,false,null,null,null,\\HVEeXb\\],[45918030,null,false,null,null,null,\\vD1SZ\\],[45672211,null,true,null,null,null,\\Wgtd8c\\],[45693258,null,null,null,null,null,\\BrCRse\\,[\\[[\\\\\\en\\\\\\",
+    "code": "\\\\\\en-US\\\\\\",
+    "title": "\\\\\\en-GB\\\\\\",
+    "url": "\\\\\\en-CA\\\\\\",
+    "thumb": "\\\\\\en-AU\\\\\\"
+  }
+];
     // /*__VIDEOS_END__*/
 
     let VIDEOS = loadVideos();
@@ -1743,5 +1778,6 @@
       openLoginModal();
     }
   </script>
-</body>
-</html>
+
+
+</body></html>
