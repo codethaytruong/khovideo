@@ -922,7 +922,7 @@
             <circle cx="11" cy="11" r="7"></circle>
             <path d="M20 20l-3.5-3.5"></path>
           </svg>
-          <input type="text" id="searchInput" placeholder="Tìm nhanh câu, đề, chuyên đề..." />
+          <input type="search" id="searchInput" name="reel_filter_q" placeholder="Tìm nhanh câu, đề, chuyên đề..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly');" />
         </div>
       </div>
     </div>
@@ -952,7 +952,7 @@
       <p class="desc">Nhập mã PIN để mở bảng quản trị.</p>
       <div class="form-group">
         <label for="pinInput">Mã PIN quản trị</label>
-        <input id="pinInput" type="password" placeholder="Nhập mã PIN..." onkeydown="if(event.key==='Enter') checkPin()" />
+        <input id="pinInput" type="password" placeholder="Nhập mã PIN..." autocomplete="new-password" data-lpignore="true" onkeydown="if(event.key==='Enter') checkPin()" />
       </div>
       <div class="modal-actions">
         <button class="btn btn-secondary" onclick="closeLoginModal()">Hủy</button>
@@ -1324,7 +1324,9 @@
       });
     });
 
-    document.getElementById("searchInput").addEventListener("input", e => {
+    const searchEl = document.getElementById("searchInput");
+    searchEl.value = "";
+    searchEl.addEventListener("input", e => {
       searchText = e.target.value;
       renderGrid();
     });
